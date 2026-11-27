@@ -2,897 +2,119 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ستوب ووتش </title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ستوب ووتش</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-:root {
-  --bg: #f5f1fb;
-  --surface: #ffffff;
-  --fg: #241538;
-  --muted: #6b5b82;
-  --line: #ddd2ee;
-  --hisham: #6d28d9;
-  --bishoy: #a21caf;
-  --site: #7c3aed;
-  --admin: #f5b800;
-  --on-admin: #2a1f00;
-  --accent: var(--site);
-  --on-accent: #ffffff;
-  --bad: #b3261e;
-  --ok: #1b7f4b;
-  --font-text: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
-  --font-digits: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #150d22;
-    --surface: #1f1432;
-    --fg: #efe8fa;
-    --muted: #a898c2;
-    --line: #33244d;
-    --hisham: #a78bfa;
-    --bishoy: #fbcf3a;
-    --site: #a78bfa;
-    --admin: #fbcf3a;
-    --on-accent: #140a24;
-    --bad: #ff8a80;
-    --ok: #5fd09a;
-    color-scheme: dark;
-  }
-}
-[hidden] { display: none !important; }
-body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-text); padding: 28px 16px 40px; }
-.wrap { max-width: 880px; margin: 0 auto; }
-.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
-h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; color: var(--site); }
-.sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
-.net { margin-top: 4px; font-size: 0.85rem; color: var(--bad); }
-.net[data-on="1"] { color: var(--ok); }
-
-.admin { position: relative; flex: none; }
-.admin-btn { min-height: 40px; font-size: 0.9rem; }
-.btn.admin-btn.is-admin { background: var(--admin); border-color: var(--admin); color: var(--on-admin); }
-.admin-menu {
-  --accent: var(--admin);
-  --on-accent: var(--on-admin);
-  position: absolute; top: calc(100% + 8px); left: 0; z-index: 10;
-  width: min(300px, calc(100vw - 32px));
-  max-height: 80vh; overflow-y: auto;
-  background: var(--surface);
-  border: 2px solid var(--admin);
-  border-radius: 12px; padding: 12px;
-  display: flex; flex-direction: column; gap: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-}
-.admin-menu .btn { width: 100%; min-height: 44px; font-size: 0.9rem; }
-.admin-note { margin: 0; font-size: 0.85rem; color: var(--muted); }
-.admin-title { margin: 4px 0 0; font-size: 0.95rem; font-weight: 700; color: var(--fg); }
-.admin-edit { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
-.admin-edit select, .admin-edit input {
-  font: inherit; min-height: 44px; padding: 0 12px; border-radius: 10px;
-  border: 1px solid var(--line); background: var(--bg); color: var(--fg);
-}
-.admin-edit input { direction: ltr; text-align: center; font-family: var(--font-digits); }
-.admin-edit select:focus-visible, .admin-edit input:focus-visible { outline: 3px solid var(--admin); outline-offset: 2px; }
-.admin-edit .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.admin-msg { margin: 0; font-size: 0.85rem; color: var(--bad); }
-.admin-msg[data-ok="1"] { color: var(--ok); }
-.btn[data-armed] { color: var(--bad); border-color: var(--bad); }
-#sc-note, #ms-text { direction: rtl; text-align: right; font-family: var(--font-text); }
-.mini { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto; }
-.mini li { display: flex; gap: 8px; align-items: center; font-size: 0.85rem; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
-.mini .x { margin-inline-start: auto; font: inherit; font-size: 0.75rem; min-height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--admin); background: transparent; color: var(--bad); cursor: pointer; }
-
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-.panel {
-  --accent: var(--hisham);
-  container-type: inline-size; min-width: 0;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px;
-  display: flex; flex-direction: column; gap: 20px;
-}
-.panel.bishoy { --accent: var(--bishoy); }
-.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.name { font-size: 1.25rem; font-weight: 700; margin: 0; color: var(--accent); }
-.status { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.9rem; }
-.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
-.panel[data-state="running"] .dot { background: var(--accent); animation: pulse 1.2s ease-in-out infinite; }
-.panel[data-state="paused"] .dot { background: var(--muted); }
-@keyframes pulse { 50% { opacity: 0.35; } }
-@media (prefers-reduced-motion: reduce) { .dot { animation: none !important; } }
-.time {
-  direction: ltr; text-align: center; font-family: var(--font-digits); font-weight: 700;
-  font-variant-numeric: tabular-nums; font-size: 2.4rem; font-size: min(3.4rem, 17cqi);
-  line-height: 1.1; letter-spacing: -0.02em; white-space: nowrap; padding-block: 8px;
-}
-.panel.long .time { font-size: min(3.4rem, 14cqi); }
-.panel[data-state="running"] .time { color: var(--accent); }
-.actions { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
-.btn { font: inherit; font-weight: 600; min-height: 48px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; padding: 0 16px; }
-.btn.main { background: var(--accent); color: var(--on-accent); }
-.btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
-.btn:disabled { opacity: 0.4; cursor: default; }
-.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.btn:not(:disabled):active { transform: translateY(1px); }
-
-.logbox { display: flex; flex-direction: column; gap: 8px; }
-.log-title { margin: 0; font-size: 0.85rem; color: var(--muted); }
-.log { list-style: none; margin: 0; padding: 0; max-height: 176px; overflow-y: auto; border-top: 1px solid var(--line); }
-.log li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
-.log .act { font-weight: 600; }
-.log .act.by-admin { border-inline-start: 3px solid var(--admin); padding-inline-start: 8px; }
-.log .clock { direction: ltr; unicode-bidi: isolate; font-family: var(--font-digits); font-size: 0.85rem; }
-.log .dur { color: var(--muted); font-size: 0.85rem; }
-.log .ltr { direction: ltr; unicode-bidi: isolate; font-family: var(--font-digits); }
-.log .empty { color: var(--muted); border-bottom: 0; }
-.log .del {
-  margin-inline-start: auto; font: inherit; font-size: 0.8rem; min-height: 36px; padding: 0 12px;
-  border-radius: 8px; border: 1px solid var(--admin); background: transparent; color: var(--bad); cursor: pointer;
-}
-.log .del:focus-visible { outline: 3px solid var(--admin); outline-offset: 2px; }
-
-.info { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-.info .panel { gap: 12px; }
-.info .name { color: var(--site); }
-.pub { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; max-height: 220px; overflow-y: auto; border-top: 1px solid var(--line); }
-.pub li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
-.pub .meta { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
-.pub .empty { color: var(--muted); border-bottom: 0; }
-
-.gate { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(14, 6, 26, 0.65); }
-#login { z-index: 40; background: var(--bg); }
-.gate-box {
-  --accent: var(--hisham);
-  width: 100%; max-width: 340px; background: var(--surface); border: 1px solid var(--line);
-  border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px;
-}
-.gate-box.bishoy { --accent: var(--bishoy); }
-.gate-box.site { --accent: var(--site); }
-.gate-box.admin { --accent: var(--admin); --on-accent: var(--on-admin); border: 2px solid var(--admin); }
-.gate-box p { margin: 0; font-weight: 600; }
-.gate-box .err { color: var(--bad); font-weight: 400; font-size: 0.9rem; }
-.gate-box input {
-  font: inherit; font-size: 1.2rem; min-height: 48px; padding: 0 12px; border-radius: 10px;
-  border: 1px solid var(--line); background: var(--bg); color: var(--fg); direction: ltr; text-align: center; letter-spacing: 0.1em;
-}
-.gate-box input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.gate-box .row { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
-
-.toast {
-  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 50;
-  max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 10px;
-  background: var(--fg); color: var(--bg); font-size: 0.9rem; text-align: center;
-}
+:root{--bg:#f5f1fb;--surface:#fff;--fg:#241538;--muted:#6b5b82;--line:#ddd2ee;--site:#7c3aed;--hisham:#6d28d9;--bishoy:#a21caf;--admin:#f5b800;--bad:#b3261e;--ok:#1b7f4b;--font:"IBM Plex Sans Arabic",Tahoma,sans-serif;--digits:"JetBrains Mono",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#150d22;--surface:#1f1432;--fg:#efe8fa;--muted:#a898c2;--line:#33244d;--site:#a78bfa;--hisham:#a78bfa;--bishoy:#fbcf3a;--admin:#fbcf3a;--bad:#ff8a80;--ok:#5fd09a;color-scheme:dark}}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;padding:24px 14px 40px;background:var(--bg);color:var(--fg);font-family:var(--font)}.wrap{max-width:900px;margin:auto}.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:20px}h1{margin:0;color:var(--site);font-size:1.5rem}.sub{margin:4px 0;color:var(--muted)}.net{font-size:.85rem;color:var(--bad)}.net[data-on="1"]{color:var(--ok)}.grid,.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:18px;display:flex;flex-direction:column;gap:15px;min-width:0}.panel.hisham{--accent:var(--hisham)}.panel.bishoy{--accent:var(--bishoy)}.head{display:flex;justify-content:space-between;align-items:center}.name{margin:0;color:var(--accent,var(--site));font-size:1.2rem}.status{color:var(--muted);font-size:.85rem}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin-left:5px}.panel[data-state=running] .dot{background:var(--accent)}.time{direction:ltr;text-align:center;font:700 clamp(2rem,8vw,3.4rem)/1.2 var(--digits);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent,var(--fg))}.actions{display:grid;grid-template-columns:2fr 1fr;gap:9px}.btn{font:600 .95rem var(--font);border:1px solid transparent;border-radius:10px;min-height:45px;padding:8px 13px;cursor:pointer}.btn:disabled{opacity:.45;cursor:default}.main{background:var(--accent,var(--site));color:white}.ghost{background:transparent;color:var(--fg);border-color:var(--line)}.admin-btn.is-admin{background:var(--admin);color:#2a1f00}.admin{position:relative}.admin-menu{position:absolute;z-index:8;top:calc(100% + 8px);left:0;width:min(330px,calc(100vw - 28px));max-height:80vh;overflow:auto;padding:12px;background:var(--surface);border:2px solid var(--admin);border-radius:12px;display:flex;flex-direction:column;gap:9px;box-shadow:0 8px 24px #0003}.admin-menu input,.admin-menu select,.gate input{font:inherit;min-height:43px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--bg);color:var(--fg);width:100%}.admin-menu input[type=time]{direction:ltr}.admin-menu .btn{width:100%}.admin-edit{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}.admin-title{font-weight:700;margin:0}.hint{font-size:.82rem;color:var(--muted);margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.log-title{font-size:.85rem;color:var(--muted);margin:0}.log,.pub,.mini{list-style:none;margin:0;padding:0;max-height:190px;overflow:auto;border-top:1px solid var(--line)}.log li,.pub li,.mini li{padding:8px 0;border-bottom:1px solid var(--line);font-size:.88rem;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.log .clock,.ltr{direction:ltr;font: .8rem var(--digits)}.muted{color:var(--muted)}.del{margin-right:auto;background:transparent;color:var(--bad);border:1px solid var(--admin);border-radius:7px;padding:5px 10px}.empty{color:var(--muted)}.info{margin-top:15px}.info .panel{gap:10px}.info .name{color:var(--site)}.gate{position:fixed;inset:0;z-index:20;background:#14091dbb;display:flex;align-items:center;justify-content:center;padding:15px}.gate-box{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:20px;width:min(350px,100%);display:flex;flex-direction:column;gap:12px}.gate-box p{margin:0;font-weight:700}.gate-box .err{color:var(--bad);font-weight:400;font-size:.9rem}.gate-box input{text-align:center;direction:ltr;font-size:1.15rem}.gate-row{display:grid;grid-template-columns:2fr 1fr;gap:8px}.toast{position:fixed;z-index:40;bottom:18px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 15px;border-radius:9px;max-width:calc(100% - 25px);text-align:center;font-size:.9rem}
 </style>
 </head>
 <body>
 <main class="wrap" id="app" hidden>
-  <header class="top">
-    <div>
-      <h1>ستوب ووتش</h1>
-      <p class="sub">كل عداد محمي بباسورد صاحبه، وكل ضغطة بتتسجل بوقتها وبتظهر للاتنين.</p>
-      <p class="sub net" id="net" data-on="0">بيتصل بالسيرفر...</p>
-    </div>
-    <div class="admin">
-      <button type="button" class="btn ghost admin-btn" id="admin-btn" aria-expanded="false" aria-controls="admin-menu">أدمن</button>
-      <div class="admin-menu" id="admin-menu" hidden>
-        <p class="admin-note">وضع الأدمن شغال. تقدر تعدل الوقت وتمسح أي سجل.</p>
-        <p class="admin-title">تعديل الوقت</p>
-        <div class="admin-edit">
-          <select id="ae-who" aria-label="العداد">
-            <option value="hisham">هشام</option>
-            <option value="bishoy">بيشوي</option>
-          </select>
-          <input id="ae-val" type="text" inputmode="text" autocomplete="off" placeholder="05:30" aria-label="الوقت">
-          <p class="admin-note">اكتب دقايق:ثواني (أو ساعات:دقايق:ثواني). حط - قبله لو عايز تخصم.</p>
-          <div class="two">
-            <button type="button" class="btn main" id="ae-add">إضافة للوقت</button>
-            <button type="button" class="btn ghost" id="ae-set">ضبط الوقت</button>
-          </div>
-          <p class="admin-msg" id="ae-msg" hidden></p>
-        </div>
-        <div class="admin-edit">
-          <p class="admin-title">جدول الأيام</p>
-          <select id="sc-day" aria-label="اليوم">
-            <option value="0">السبت</option>
-            <option value="1">الأحد</option>
-            <option value="2">الاثنين</option>
-            <option value="3">الثلاثاء</option>
-            <option value="4">الأربعاء</option>
-            <option value="5">الخميس</option>
-            <option value="6" selected>الجمعة</option>
-          </select>
-          <input id="sc-time" type="time" aria-label="الساعة">
-          <input id="sc-note" type="text" autocomplete="off" placeholder="مثلاً: انتهاء العمل" aria-label="ملاحظة">
-          <button type="button" class="btn main" id="sc-add">إضافة للجدول</button>
-          <ul class="mini" id="sc-list"></ul>
-        </div>
-        <div class="admin-edit">
-          <p class="admin-title">الرسائل</p>
-          <select id="ms-to" aria-label="إلى">
-            <option>الكل</option>
-            <option>هشام</option>
-            <option>بيشوي</option>
-          </select>
-          <input id="ms-text" type="text" autocomplete="off" placeholder="اكتب الرسالة" aria-label="الرسالة">
-          <button type="button" class="btn main" id="ms-send">إرسال</button>
-          <ul class="mini" id="ms-list"></ul>
-        </div>
-        <button type="button" class="btn ghost" id="clear-hisham">مسح سجل هشام كله</button>
-        <button type="button" class="btn ghost" id="clear-bishoy">مسح سجل بيشوي كله</button>
-        <button type="button" class="btn ghost" id="admin-exit">خروج من الأدمن</button>
-      </div>
-    </div>
-  </header>
-
-  <div class="grid">
-    <section class="panel hisham" data-timer="hisham" data-state="idle" aria-label="عداد هشام">
-      <div class="head">
-        <h2 class="name">هشام</h2>
-        <span class="status"><span class="dot"></span><span class="status-text">بيتحمل...</span></span>
-      </div>
-      <div class="time" role="timer">00:00.00</div>
-      <div class="actions">
-        <button type="button" class="btn main toggle" disabled>ابدأ</button>
-        <button type="button" class="btn ghost reset" disabled>تصفير</button>
-      </div>
-      <div class="logbox">
-        <p class="log-title">سجل الضغطات</p>
-        <ul class="log"></ul>
-      </div>
-    </section>
-
-    <section class="panel bishoy" data-timer="bishoy" data-state="idle" aria-label="عداد بيشوي">
-      <div class="head">
-        <h2 class="name">بيشوي</h2>
-        <span class="status"><span class="dot"></span><span class="status-text">بيتحمل...</span></span>
-      </div>
-      <div class="time" role="timer">00:00.00</div>
-      <div class="actions">
-        <button type="button" class="btn main toggle" disabled>ابدأ</button>
-        <button type="button" class="btn ghost reset" disabled>تصفير</button>
-      </div>
-      <div class="logbox">
-        <p class="log-title">سجل الضغطات</p>
-        <ul class="log"></ul>
-      </div>
-    </section>
-  </div>
-
-  <div class="info">
-    <section class="panel" aria-label="جدول الأيام">
-      <h2 class="name">جدول الأيام</h2>
-      <ul class="pub" id="pub-sc"></ul>
-    </section>
-    <section class="panel" aria-label="الرسائل">
-      <h2 class="name">الرسائل</h2>
-      <ul class="pub" id="pub-ms"></ul>
-    </section>
-  </div>
+<header class="top"><div><h1>ستوب ووتش</h1><p class="sub">كل عداد محمي بباسورد صاحبه، وكل ضغطة بتتسجل وبتظهر للاتنين.</p><p class="net" id="net">بيتصل بالسيرفر...</p></div>
+<div class="admin"><button class="btn ghost admin-btn" id="admin-btn" type="button">أدمن</button><div class="admin-menu" id="admin-menu" hidden>
+<p class="hint">وضع الأدمن شغال.</p>
+<div class="admin-edit"><p class="admin-title">تعديل الوقت</p><select id="ae-who"><option value="hisham">هشام</option><option value="bishoy">بيشوي</option></select><input id="ae-val" placeholder="05:30 أو -01:00"><p class="hint">دقائق:ثواني أو ساعات:دقائق:ثواني. استخدم السالب للخصم.</p><div class="two"><button class="btn main" id="ae-add">إضافة للوقت</button><button class="btn ghost" id="ae-set">ضبط الوقت</button></div><p class="hint" id="ae-msg"></p></div>
+<div class="admin-edit"><p class="admin-title">جدول المواعيد الأسبوعي</p><input id="sc-name" placeholder="اسم الموعد، مثلاً: فطار"><select id="sc-day"><option value="0">السبت</option><option value="1">الأحد</option><option value="2">الاثنين</option><option value="3">الثلاثاء</option><option value="4">الأربعاء</option><option value="5">الخميس</option><option value="6">الجمعة</option></select><label class="hint">وقت البداية</label><input id="sc-start" type="time"><label class="hint">وقت النهاية</label><input id="sc-end" type="time"><button class="btn main" id="sc-add">إضافة الموعد</button><p class="hint">يتكرر الموعد أسبوعيًا. العدادان يتوقفان عند البداية ويُمنع استكمالهما حتى النهاية إلا بباسورد الأدمن 771.</p><ul class="mini" id="sc-list"></ul></div>
+<div class="admin-edit"><p class="admin-title">الرسائل</p><select id="ms-to"><option>الكل</option><option>هشام</option><option>بيشوي</option></select><input id="ms-text" placeholder="اكتب الرسالة"><button class="btn main" id="ms-send">إرسال</button><ul class="mini" id="ms-list"></ul></div>
+<div class="admin-edit"><button class="btn ghost" id="clear-hisham">مسح سجل هشام كله</button><button class="btn ghost" id="clear-bishoy">مسح سجل بيشوي كله</button><button class="btn ghost" id="admin-exit">خروج من الأدمن</button></div>
+</div></div></header>
+<div class="grid">
+<section class="panel hisham" data-timer="hisham"><div class="head"><h2 class="name">هشام</h2><span class="status"><i class="dot"></i><span class="status-text">بيتحمل...</span></span></div><div class="time">00:00.00</div><div class="actions"><button class="btn main toggle" disabled>ابدأ</button><button class="btn ghost reset" disabled>تصفير</button></div><p class="log-title">سجل الضغطات</p><ul class="log"></ul></section>
+<section class="panel bishoy" data-timer="bishoy"><div class="head"><h2 class="name">بيشوي</h2><span class="status"><i class="dot"></i><span class="status-text">بيتحمل...</span></span></div><div class="time">00:00.00</div><div class="actions"><button class="btn main toggle" disabled>ابدأ</button><button class="btn ghost reset" disabled>تصفير</button></div><p class="log-title">سجل الضغطات</p><ul class="log"></ul></section>
+</div>
+<div class="info"><section class="panel"><h2 class="name">جدول الأيام</h2><ul class="pub" id="pub-sc"></ul></section><section class="panel"><h2 class="name">الرسائل</h2><ul class="pub" id="pub-ms"></ul></section></div>
 </main>
-
-<div class="gate" id="login">
-  <form class="gate-box site" id="login-box" role="dialog" aria-modal="true" aria-labelledby="login-title" autocomplete="off">
-    <p id="login-title">سجل دخول للموقع</p>
-    <input id="login-user" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="اليوزر" aria-label="اليوزر">
-    <input id="login-pass" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" placeholder="الباسورد" aria-label="الباسورد">
-    <p class="err" id="login-err" hidden>اليوزر أو الباسورد غلط، جرب تاني.</p>
-    <button type="submit" class="btn main">دخول</button>
-  </form>
-</div>
-
-<div class="gate" id="gate" hidden>
-  <form class="gate-box" id="gate-box" role="dialog" aria-modal="true" aria-labelledby="gate-title" autocomplete="off">
-    <p id="gate-title">اكتب الباسورد</p>
-    <input id="gate-pass" type="password" inputmode="numeric" autocomplete="off" aria-label="الباسورد">
-    <p class="err" id="gate-err" hidden>الباسورد غلط، جرب تاني.</p>
-    <div class="row">
-      <button type="submit" class="btn main">تأكيد</button>
-      <button type="button" class="btn ghost" id="gate-cancel">إلغاء</button>
-    </div>
-  </form>
-</div>
-
-<div class="toast" id="toast" role="status" hidden></div>
-
+<div class="gate" id="login"><form class="gate-box" id="login-box"><p>سجل دخول للموقع</p><input id="login-user" placeholder="اليوزر" autocomplete="username"><input id="login-pass" type="password" placeholder="الباسورد" autocomplete="current-password"><p class="err" id="login-err" hidden>اليوزر أو الباسورد غلط.</p><button class="btn main">دخول</button></form></div>
+<div class="gate" id="gate" hidden><form class="gate-box" id="gate-box"><p id="gate-title">اكتب الباسورد</p><input id="gate-pass" type="password" inputmode="numeric" autocomplete="off"><p class="err" id="gate-err" hidden>الباسورد غلط، جرب تاني.</p><div class="gate-row"><button class="btn main">تأكيد</button><button class="btn ghost" type="button" id="gate-cancel">إلغاء</button></div></form></div>
+<div class="toast" id="toast" hidden></div>
 <script>
-(function () {
-  var SUPABASE_URL = "https://rfuuygtgdjeamglvaifs.supabase.co";
-  var SUPABASE_KEY = "sb_publishable_RyCFJ9Lfo5bEPQKrBTd1IA_wh-Yqdk-";
-  var TABLE = SUPABASE_URL + "/rest/v1/stopwatch";
-  var POLL_MS = 2000;
-  var SITE_USER = "hb";
-  var SITE_PASS = "77";
-  var SESSION_KEY = "hb_logged_in";
-
-  var PEOPLE = {
-    hisham: { name: "هشام", pass: "7" },
-    bishoy: { name: "بيشوي", pass: "2" },
-    admin: { name: "الأدمن", pass: "771" }
-  };
-  var LABELS = { idle: "جاهز", running: "شغال", paused: "واقف" };
-  var MAX_LOG = 50;
-
-  var isAdmin = false;
-  var panels = {};
-  var started = false;
-
-  var pad = function (n) { return String(n).padStart(2, "0"); };
-  var newId = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); };
-
-  function format(ms) {
-    var total = Math.floor(ms / 10);
-    var cs = total % 100;
-    var s = Math.floor(total / 100) % 60;
-    var m = Math.floor(total / 6000) % 60;
-    var h = Math.floor(total / 360000);
-    return (h > 0 ? h + ":" + pad(m) : pad(m)) + ":" + pad(s) + "." + pad(cs);
-  }
-  function clock(ts) {
-    var d = new Date(ts);
-    var h = d.getHours();
-    var ap = h < 12 ? "ص" : "م";
-    var h12 = h % 12 || 12;
-    return h12 + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + " " + ap;
-  }
-  function day(ts) {
-    var d = new Date(ts);
-    return pad(d.getDate()) + "/" + pad(d.getMonth() + 1);
-  }
-  /* "5:30", "1:05:30", "05:30.50", "90" -> ms (or null) */
-  function parseTime(str) {
-    var t = String(str || "").trim().replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; });
-    var sign = 1;
-    if (t.charAt(0) === "-") { sign = -1; t = t.slice(1).trim(); }
-    else if (t.charAt(0) === "+") { t = t.slice(1).trim(); }
-    if (!/^\d+(:\d{1,2}){0,2}(\.\d{1,2})?$/.test(t)) return null;
-    var cs = 0;
-    var dot = t.indexOf(".");
-    if (dot > -1) { cs = parseInt((t.slice(dot + 1) + "0").slice(0, 2), 10) * 10; t = t.slice(0, dot); }
-    var parts = t.split(":").map(Number);
-    var secs = 0;
-    parts.forEach(function (p) { secs = secs * 60 + p; });
-    return sign * (secs * 1000 + cs);
-  }
-
-  /* ---------- state helpers ---------- */
-  function normalize(raw) {
-    var s = { base: 0, startedAt: 0, running: false, log: [] };
-    if (raw && typeof raw === "object") {
-      if (typeof raw.base === "number") s.base = raw.base;
-      if (typeof raw.startedAt === "number") s.startedAt = raw.startedAt;
-      s.running = !!raw.running;
-      if (Array.isArray(raw.log)) s.log = raw.log.map(function (x) { return Object.assign({}, x); });
-    }
-    s.log.forEach(function (item) { if (!item.id) item.id = newId(); });
-    return s;
-  }
-  function cur(s) {
-    return s.running ? Math.max(0, s.base + (Date.now() - s.startedAt)) : s.base;
-  }
-  function addLog(s, action, elapsed) {
-    s.log.unshift({ id: newId(), a: action, t: Date.now(), e: elapsed });
-    if (s.log.length > MAX_LOG) s.log.length = MAX_LOG;
-  }
-
-  /* ---------- server (Supabase) ---------- */
-  function api(query, options) {
-    var opts = options || {};
-    opts.headers = Object.assign({ apikey: SUPABASE_KEY }, opts.headers || {});
-    return fetch(TABLE + query, opts).then(function (res) {
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      return res.text().then(function (txt) { return txt ? JSON.parse(txt) : null; });
-    });
-  }
-  function loadAll() {
-    return api("?select=id,state");
-  }
-  function loadOne(key) {
-    return api("?select=state&id=eq." + key).then(function (rows) {
-      return rows && rows[0] ? rows[0].state : null;
-    });
-  }
-  function saveOne(key, state) {
-    return api("?on_conflict=id", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Prefer: "resolution=merge-duplicates,return=minimal"
-      },
-      body: JSON.stringify({ id: key, state: state, updated_at: new Date().toISOString() })
-    });
-  }
-
-  /* ---------- small UI helpers ---------- */
-  var net = document.getElementById("net");
-  var toast = document.getElementById("toast");
-  var toastTimer = 0;
-
-  function setNet(on) {
-    net.dataset.on = on ? "1" : "0";
-    net.textContent = on ? "متصل، والعدادين متزامنين." : "مفيش اتصال بالسيرفر، بنحاول تاني...";
-  }
-  function showToast(msg) {
-    toast.textContent = msg;
-    toast.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.hidden = true; }, 3500);
-  }
-
-  /* ---------- site login ---------- */
-  var login = document.getElementById("login");
-  var loginBox = document.getElementById("login-box");
-  var loginUser = document.getElementById("login-user");
-  var loginPass = document.getElementById("login-pass");
-  var loginErr = document.getElementById("login-err");
-  var app = document.getElementById("app");
-
-  function enter() {
-    login.hidden = true;
-    app.hidden = false;
-    startApp();
-  }
-  loginBox.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (loginUser.value.trim().toLowerCase() === SITE_USER && loginPass.value.trim().toLowerCase() === SITE_PASS) {
-      try { sessionStorage.setItem(SESSION_KEY, "1"); } catch (err) {}
-      enter();
-    } else {
-      loginErr.hidden = false;
-      loginPass.value = "";
-      loginPass.focus();
-    }
-  });
-
-  /* ---------- password gate ---------- */
-  var gate = document.getElementById("gate");
-  var gateBox = document.getElementById("gate-box");
-  var gateTitle = document.getElementById("gate-title");
-  var gateInput = document.getElementById("gate-pass");
-  var gateErr = document.getElementById("gate-err");
-  var gateCancel = document.getElementById("gate-cancel");
-  var pending = null;
-
-  function ask(key) {
-    return new Promise(function (resolve) {
-      pending = { key: key, resolve: resolve };
-      gateBox.className = "gate-box " + key;
-      gateTitle.textContent = "اكتب باسورد " + PEOPLE[key].name;
-      gateInput.value = "";
-      gateErr.hidden = true;
-      gate.hidden = false;
-      setTimeout(function () { gateInput.focus(); }, 0);
-    });
-  }
-  function closeGate(ok) {
-    var p = pending;
-    pending = null;
-    gate.hidden = true;
-    if (p) p.resolve(ok);
-  }
-  gateBox.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!pending) return;
-    if (gateInput.value.trim() === PEOPLE[pending.key].pass) {
-      closeGate(true);
-    } else {
-      gateErr.hidden = false;
-      gateInput.value = "";
-      gateInput.focus();
-    }
-  });
-  gateCancel.addEventListener("click", function () { closeGate(false); });
-
-  /* ---------- admin menu ---------- */
-  var adminBtn = document.getElementById("admin-btn");
-  var adminMenu = document.getElementById("admin-menu");
-  var aeWho = document.getElementById("ae-who");
-  var aeVal = document.getElementById("ae-val");
-  var aeMsg = document.getElementById("ae-msg");
-
-  function openMenu() {
-    adminMenu.hidden = false;
-    adminBtn.setAttribute("aria-expanded", "true");
-  }
-  function closeMenu() {
-    adminMenu.hidden = true;
-    adminBtn.setAttribute("aria-expanded", "false");
-  }
-  function syncAdmin() {
-    adminBtn.classList.toggle("is-admin", isAdmin);
-    adminBtn.textContent = isAdmin ? "قائمة الأدمن" : "أدمن";
-    if (!isAdmin) closeMenu();
-    Object.keys(panels).forEach(function (k) { panels[k].renderLog(); });
-  }
-
-  adminBtn.addEventListener("click", function () {
-    if (!isAdmin) {
-      ask("admin").then(function (ok) {
-        if (!ok) return;
-        isAdmin = true;
-        syncAdmin();
-        openMenu();
-      });
-    } else if (adminMenu.hidden) {
-      openMenu();
-    } else {
-      closeMenu();
-    }
-  });
-  document.getElementById("admin-exit").addEventListener("click", function () {
-    isAdmin = false;
-    syncAdmin();
-  });
-  document.addEventListener("click", function (e) {
-    if (!adminMenu.hidden && !e.target.closest(".admin")) closeMenu();
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape") return;
-    if (pending) closeGate(false);
-    else closeMenu();
-  });
-
-  function armedClear(btn, label, action) {
-    var timer = 0;
-    function disarm() {
-      clearTimeout(timer);
-      btn.removeAttribute("data-armed");
-      btn.textContent = label;
-    }
-    btn.addEventListener("click", function () {
-      if (btn.hasAttribute("data-armed")) {
-        disarm();
-        action();
-      } else {
-        btn.setAttribute("data-armed", "1");
-        btn.textContent = "اضغط تاني للتأكيد";
-        timer = setTimeout(disarm, 4000);
-      }
-    });
-  }
-  armedClear(document.getElementById("clear-hisham"), "مسح سجل هشام كله", function () {
-    if (isAdmin && panels.hisham) panels.hisham.act(function (s) { s.log = []; });
-  });
-  armedClear(document.getElementById("clear-bishoy"), "مسح سجل بيشوي كله", function () {
-    if (isAdmin && panels.bishoy) panels.bishoy.act(function (s) { s.log = []; });
-  });
-
-  /* admin: add to / set a stopwatch's time */
-  function msg(text, ok) {
-    aeMsg.textContent = text;
-    aeMsg.dataset.ok = ok ? "1" : "0";
-    aeMsg.hidden = false;
-  }
-  function editTime(mode) {
-    if (!isAdmin) return;
-    var v = parseTime(aeVal.value);
-    if (v === null || (mode === "set" && v < 0)) {
-      msg("الوقت مش مفهوم. اكتب مثلاً 05:30 أو 1:05:30.", false);
-      return;
-    }
-    var panel = panels[aeWho.value];
-    if (!panel) return;
-    panel.act(function (s) {
-      var target = Math.max(0, mode === "add" ? cur(s) + v : v);
-      s.base = target;
-      s.startedAt = Date.now();
-      var label = mode === "set" ? "أدمن ضبط الوقت" : (v < 0 ? "أدمن خصم " + format(-v) : "أدمن أضاف " + format(v));
-      addLog(s, label, target);
-    }).then(function () {
-      msg("اتعدل وقت " + PEOPLE[aeWho.value].name + ".", true);
-      aeVal.value = "";
-    });
-  }
-  document.getElementById("ae-add").addEventListener("click", function () { editTime("add"); });
-  document.getElementById("ae-set").addEventListener("click", function () { editTime("set"); });
-  aeVal.addEventListener("keydown", function (e) {
-    if (e.key === "Enter") { e.preventDefault(); editTime("add"); }
-  });
-
-  /* ---------- schedule + messages (shown to everyone, edited by admin) ---------- */
-  var DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
-  var DATA_KEY = "admin_data";
-  var adminData = { schedule: [], messages: [] };
-  var lastAdminJson = "";
-  var scList = document.getElementById("sc-list");
-  var msList = document.getElementById("ms-list");
-  var pubSc = document.getElementById("pub-sc");
-  var pubMs = document.getElementById("pub-ms");
-
-  function cleanData(raw) {
-    var d = { schedule: [], messages: [] };
-    if (raw && typeof raw === "object") {
-      if (Array.isArray(raw.schedule)) d.schedule = raw.schedule.map(function (x) { return Object.assign({}, x); });
-      if (Array.isArray(raw.messages)) d.messages = raw.messages.map(function (x) { return Object.assign({}, x); });
-    }
-    return d;
-  }
-  function time12(hhmm) {
-    var p = String(hhmm).split(":");
-    var h = parseInt(p[0], 10);
-    return (h % 12 || 12) + ":" + p[1] + " " + (h < 12 ? "ص" : "م");
-  }
-  function scText(it) {
-    return DAYS[it.day] + " · " + time12(it.time) + (it.note ? " — " + it.note : "");
-  }
-  function msText(it) {
-    return "إلى " + it.to + ": " + it.text;
-  }
-  function miniItem(list, text, onDelete) {
-    var li = document.createElement("li");
-    var span = document.createElement("span");
-    span.textContent = text;
-    li.appendChild(span);
-    var x = document.createElement("button");
-    x.type = "button";
-    x.className = "x";
-    x.textContent = "مسح";
-    x.addEventListener("click", onDelete);
-    li.appendChild(x);
-    list.appendChild(li);
-  }
-  function pubItem(list, text, meta) {
-    var li = document.createElement("li");
-    li.appendChild(document.createTextNode(text));
-    if (meta) {
-      var m = document.createElement("span");
-      m.className = "meta";
-      m.textContent = meta;
-      li.appendChild(m);
-    }
-    list.appendChild(li);
-  }
-  function pubEmpty(list, text) {
-    var li = document.createElement("li");
-    li.className = "empty";
-    li.textContent = text;
-    list.appendChild(li);
-  }
-  function renderAdminData() {
-    scList.textContent = "";
-    msList.textContent = "";
-    pubSc.textContent = "";
-    pubMs.textContent = "";
-    var sorted = adminData.schedule.slice().sort(function (a, b) {
-      return a.day - b.day || (a.time < b.time ? -1 : 1);
-    });
-    sorted.forEach(function (it) {
-      miniItem(scList, scText(it), function () {
-        changeAdminData(function (d) { d.schedule = d.schedule.filter(function (x) { return x.id !== it.id; }); });
-      });
-      pubItem(pubSc, scText(it));
-    });
-    adminData.messages.forEach(function (it) {
-      miniItem(msList, msText(it), function () {
-        changeAdminData(function (d) { d.messages = d.messages.filter(function (x) { return x.id !== it.id; }); });
-      });
-      pubItem(pubMs, msText(it), clock(it.t) + " · " + day(it.t));
-    });
-    if (!sorted.length) pubEmpty(pubSc, "مفيش مواعيد لسه.");
-    if (!adminData.messages.length) pubEmpty(pubMs, "مفيش رسائل لسه.");
-  }
-  function applyAdminData(raw) {
-    var d = cleanData(raw);
-    var j = JSON.stringify(d);
-    if (j === lastAdminJson) return;
-    lastAdminJson = j;
-    adminData = d;
-    renderAdminData();
-  }
-  function changeAdminData(fn) {
-    return loadOne(DATA_KEY).then(function (raw) {
-      var d = cleanData(raw);
-      fn(d);
-      return saveOne(DATA_KEY, d).then(function () {
-        lastAdminJson = JSON.stringify(d);
-        adminData = d;
-        renderAdminData();
-      });
-    }).catch(function () { showToast("ما اتحفظش. جرب تاني."); });
-  }
-  document.getElementById("sc-add").addEventListener("click", function () {
-    var t = document.getElementById("sc-time").value;
-    if (!isAdmin) return;
-    if (!t) { showToast("اختار الساعة الأول."); return; }
-    var dayIdx = parseInt(document.getElementById("sc-day").value, 10);
-    var note = document.getElementById("sc-note").value.trim();
-    changeAdminData(function (d) {
-      d.schedule.push({ id: newId(), day: dayIdx, time: t, note: note });
-    }).then(function () { document.getElementById("sc-note").value = ""; });
-  });
-  document.getElementById("ms-send").addEventListener("click", function () {
-    var text = document.getElementById("ms-text").value.trim();
-    var sel = document.getElementById("ms-to");
-    if (!isAdmin || !text) return;
-    changeAdminData(function (d) {
-      d.messages.unshift({ id: newId(), to: sel.options[sel.selectedIndex].text, text: text, t: Date.now() });
-      if (d.messages.length > 50) d.messages.length = 50;
-    }).then(function () { document.getElementById("ms-text").value = ""; });
-  });
-
-  /* ---------- one stopwatch ---------- */
-  function setup(el) {
-    var key = el.dataset.timer;
-    var time = el.querySelector(".time");
-    var toggle = el.querySelector(".toggle");
-    var reset = el.querySelector(".reset");
-    var statusText = el.querySelector(".status-text");
-    var logEl = el.querySelector(".log");
-    var raf = 0;
-    var loaded = false;
-    var busy = 0;
-    var st = normalize(null);
-    var lastJson = "";
-
-    function draw() {
-      var v = cur(st);
-      time.textContent = format(v);
-      el.classList.toggle("long", v >= 3600000);
-    }
-    function loop() {
-      draw();
-      if (st.running) raf = requestAnimationFrame(loop);
-    }
-    function ui() {
-      var state = st.running ? "running" : (st.base > 0 ? "paused" : "idle");
-      el.dataset.state = state;
-      statusText.textContent = loaded ? LABELS[state] : "بيتحمل...";
-      toggle.textContent = st.running ? "إيقاف مؤقت" : (st.base > 0 ? "كمل" : "ابدأ");
-      toggle.disabled = !loaded;
-      reset.disabled = !loaded || state === "idle";
-    }
-    function renderLog() {
-      logEl.textContent = "";
-      if (!st.log.length) {
-        var empty = document.createElement("li");
-        empty.className = "empty";
-        empty.textContent = "لسه محدش داس هنا.";
-        logEl.appendChild(empty);
-        return;
-      }
-      st.log.forEach(function (item) {
-        var li = document.createElement("li");
-        var act = document.createElement("span");
-        act.className = "act" + (String(item.a).indexOf("أدمن") === 0 ? " by-admin" : "");
-        act.textContent = item.a;
-        var clk = document.createElement("span");
-        clk.className = "clock";
-        clk.textContent = clock(item.t) + " · " + day(item.t);
-        li.appendChild(act);
-        li.appendChild(clk);
-        if (typeof item.e === "number") {
-          var dur = document.createElement("span");
-          dur.className = "dur";
-          dur.appendChild(document.createTextNode("المدة "));
-          var num = document.createElement("span");
-          num.className = "ltr";
-          num.textContent = format(item.e);
-          dur.appendChild(num);
-          li.appendChild(dur);
-        }
-        if (isAdmin) {
-          var del = document.createElement("button");
-          del.type = "button";
-          del.className = "del";
-          del.textContent = "مسح";
-          del.setAttribute("aria-label", "مسح السجل ده");
-          del.addEventListener("click", function () {
-            act_(function (s) {
-              s.log = s.log.filter(function (x) { return x.id !== item.id; });
-            });
-          });
-          li.appendChild(del);
-        }
-        logEl.appendChild(li);
-      });
-    }
-    function refresh() {
-      lastJson = JSON.stringify(st);
-      draw();
-      ui();
-      renderLog();
-      cancelAnimationFrame(raf);
-      if (st.running) raf = requestAnimationFrame(loop);
-    }
-
-    /* read the latest from the server, change it, write it back */
-    function act_(mutator) {
-      busy++;
-      return loadOne(key)
-        .then(function (raw) {
-          var s = normalize(raw);
-          mutator(s);
-          return saveOne(key, s).then(function () {
-            st = s;
-            loaded = true;
-            setNet(true);
-            refresh();
-          });
-        })
-        .catch(function (err) {
-          setNet(false);
-          var why = err && err.code === "resource_exhausted" ? "ضغط كتير، استنى ثانيتين وجرب تاني." : "الضغطة ما اتسجلتش. جرب تاني." + (err ? " (" + (err.code || err.message || err) + ")" : "");
-          showToast(why);
-        })
-        .then(function () { busy--; });
-    }
-
-    function sync(raw) {
-      if (busy > 0) return;
-      var s = normalize(raw);
-      var first = !loaded;
-      loaded = true;
-      if (first || JSON.stringify(s) !== lastJson) {
-        st = s;
-        refresh();
-      }
-    }
-
-    toggle.addEventListener("click", function () {
-      ask(key).then(function (ok) {
-        if (!ok) return;
-        act_(function (s) {
-          if (s.running) {
-            s.base = cur(s);
-            s.running = false;
-            addLog(s, "إيقاف مؤقت", s.base);
-          } else {
-            var resumed = s.base > 0;
-            s.startedAt = Date.now();
-            s.running = true;
-            addLog(s, resumed ? "كمل" : "ابدأ", s.base);
-          }
-        });
-      });
-    });
-    reset.addEventListener("click", function () {
-      ask(key).then(function (ok) {
-        if (!ok) return;
-        act_(function (s) {
-          addLog(s, "تصفير", cur(s));
-          s.base = 0;
-          s.startedAt = 0;
-          s.running = false;
-        });
-      });
-    });
-
-    ui();
-    renderLog();
-    return { sync: sync, act: act_, renderLog: renderLog };
-  }
-
-  /* ---------- start (after login) ---------- */
-  function poll() {
-    loadAll()
-      .then(function (rows) {
-        setNet(true);
-        var seen = {};
-        (rows || []).forEach(function (r) {
-          seen[r.id] = true;
-          if (r.id === DATA_KEY) applyAdminData(r.state);
-          else if (panels[r.id]) panels[r.id].sync(r.state);
-        });
-        Object.keys(panels).forEach(function (k) { if (!seen[k]) panels[k].sync(null); });
-        if (!seen[DATA_KEY]) applyAdminData(null);
-      })
-      .catch(function () { setNet(false); });
-  }
-  function startApp() {
-    if (started) return;
-    started = true;
-    document.querySelectorAll("[data-timer]").forEach(function (el) {
-      panels[el.dataset.timer] = setup(el);
-    });
-    poll();
-    setInterval(poll, POLL_MS);
-  }
-
-  var remembered = false;
-  try { remembered = sessionStorage.getItem(SESSION_KEY) === "1"; } catch (err) {}
-  if (remembered) enter();
-  else setTimeout(function () { loginUser.focus(); }, 0);
+(function(){
+"use strict";
+const SUPABASE_URL="https://rfuuygtgdjeamglvaifs.supabase.co";
+const SUPABASE_KEY="sb_publishable_RyCFJ9Lfo5bEPQKrBTd1IA_wh-Yqdk-";
+const TABLE=SUPABASE_URL+"/rest/v1/stopwatch", POLL_MS=2000, SITE_USER="hb",SITE_PASS="77",SESSION_KEY="hb_logged_in",DATA_KEY="admin_data",MAX_LOG=50;
+const PEOPLE={hisham:{name:"هشام",pass:"7"},bishoy:{name:"بيشوي",pass:"2"},admin:{name:"الأدمن",pass:"771"}};
+const DAYS=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+const $=id=>document.getElementById(id), panels={};let isAdmin=false,started=false,adminData={schedule:[],messages:[]},lastAdminJson="";
+const pad=n=>String(n).padStart(2,"0"),newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function format(ms){let n=Math.floor(Math.max(0,ms)/10),cs=n%100,s=Math.floor(n/100)%60,m=Math.floor(n/6000)%60,h=Math.floor(n/360000);return(h?h+":"+pad(m):pad(m))+":"+pad(s)+"."+pad(cs)}
+function clock(ts){let d=new Date(ts),h=d.getHours();return(h%12||12)+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())+" "+(h<12?"ص":"م")}
+function day(ts){let d=new Date(ts);return pad(d.getDate())+"/"+pad(d.getMonth()+1)}
+function parseTime(str){let t=String(str||"").trim().replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632),sign=1;if(t[0]==="-"){sign=-1;t=t.slice(1)}else if(t[0]==="+")t=t.slice(1);if(!/^\d+(:\d{1,2}){0,2}(\.\d{1,2})?$/.test(t))return null;let cs=0,dot=t.indexOf(".");if(dot>-1){cs=parseInt((t.slice(dot+1)+"0").slice(0,2),10)*10;t=t.slice(0,dot)}return sign*(t.split(":").map(Number).reduce((a,b)=>a*60+b,0)*1000+cs)}
+function normalize(raw){let s={base:0,startedAt:0,running:false,log:[]};if(raw&&typeof raw==="object"){if(typeof raw.base==="number")s.base=raw.base;if(typeof raw.startedAt==="number")s.startedAt=raw.startedAt;s.running=!!raw.running;if(Array.isArray(raw.log))s.log=raw.log.map(x=>({...x}))}s.log.forEach(x=>{if(!x.id)x.id=newId()});return s}
+const cur=s=>s.running?Math.max(0,s.base+Date.now()-s.startedAt):s.base;
+function addLog(s,a,e){s.log.unshift({id:newId(),a,t:Date.now(),e});if(s.log.length>MAX_LOG)s.log.length=MAX_LOG}
+function api(q,opt={}){opt.headers=Object.assign({apikey:SUPABASE_KEY},opt.headers||{});return fetch(TABLE+q,opt).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.text().then(t=>t?JSON.parse(t):null)})}
+const loadAll=()=>api("?select=id,state"),loadOne=k=>api("?select=state&id=eq."+encodeURIComponent(k)).then(r=>r&&r[0]?r[0].state:null);
+function saveOne(k,state){return api("?on_conflict=id",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:k,state,updated_at:new Date().toISOString()})})}
+function toast(t){$("toast").textContent=t;$("toast").hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").hidden=true,3500)}
+function setNet(on){$("net").dataset.on=on?"1":"0";$("net").textContent=on?"متصل، والعدادين متزامنين.":"مفيش اتصال بالسيرفر، بنحاول تاني..."}
+function ask(key,title){return new Promise(resolve=>{gatePending={key,resolve};$("gate-title").textContent=title||("اكتب باسورد "+PEOPLE[key].name);$("gate-pass").value="";$("gate-err").hidden=true;$("gate").hidden=false;setTimeout(()=>$("gate-pass").focus(),0)})}
+let gatePending=null;
+function closeGate(ok){let p=gatePending;gatePending=null;$("gate").hidden=true;if(p)p.resolve(ok)}
+$("gate-box").addEventListener("submit",e=>{e.preventDefault();if(!gatePending)return;let key=gatePending.key;if($("gate-pass").value.trim()===PEOPLE[key].pass)closeGate(true);else{$("gate-err").hidden=false;$("gate-pass").value="";$("gate-pass").focus()}});
+$("gate-cancel").onclick=()=>closeGate(false);
+$("login-box").addEventListener("submit",e=>{e.preventDefault();if($("login-user").value.trim().toLowerCase()===SITE_USER&&$("login-pass").value.trim()===SITE_PASS){try{sessionStorage.setItem(SESSION_KEY,"1")}catch(_){}$("login").hidden=true;$("app").hidden=false;startApp()}else{$("login-err").hidden=false;$("login-pass").value=""}});
+function activeAppointment(now=Date.now()){
+ const d=new Date(now),dow=(d.getDay()+6)%7,minute=d.getHours()*60+d.getMinutes();
+ for(const it of adminData.schedule){let [sh,sm]=it.start.split(":").map(Number),[eh,em]=it.end.split(":").map(Number),a=sh*60+sm,b=eh*60+em;
+ if(a===b)continue;
+ if(a<b&&it.day===dow&&minute>=a&&minute<b)return it;
+ if(a>b&&((it.day===dow&&minute>=a)||(it.day===(dow+6)%7&&minute<b)))return it;
+ }return null
+}
+function appointmentText(it){return (it.name||"موعد")+" — "+DAYS[it.day]+" من "+it.start+" إلى "+it.end}
+function cleanData(raw){return{schedule:Array.isArray(raw?.schedule)?raw.schedule.map(x=>({...x})):[],messages:Array.isArray(raw?.messages)?raw.messages.map(x=>({...x})):[]}}
+function time12(t){let[h,m]=t.split(":").map(Number);return(h%12||12)+":"+pad(m)+" "+(h<12?"ص":"م")}
+function renderAdminData(){
+ $("sc-list").textContent="";$("ms-list").textContent="";$("pub-sc").textContent="";$("pub-ms").textContent="";
+ const sorted=adminData.schedule.slice().sort((a,b)=>a.day-b.day||a.start.localeCompare(b.start));
+ const add=(ul,text,del)=>{let li=document.createElement("li"),sp=document.createElement("span");sp.textContent=text;li.append(sp);if(del){let b=document.createElement("button");b.className="del";b.textContent="مسح";b.onclick=del;li.append(b)}ul.append(li)};
+ sorted.forEach(it=>{add($("sc-list"),appointmentText(it),()=>changeAdminData(d=>d.schedule=d.schedule.filter(x=>x.id!==it.id)));add($("pub-sc"),appointmentText(it))});
+ adminData.messages.forEach(it=>{add($("ms-list"),"إلى "+it.to+": "+it.text,()=>changeAdminData(d=>d.messages=d.messages.filter(x=>x.id!==it.id)));add($("pub-ms"),"إلى "+it.to+": "+it.text+" — "+clock(it.t)+" · "+day(it.t))});
+ if(!sorted.length)$("pub-sc").innerHTML='<li class="empty">مفيش مواعيد لسه.</li>';if(!adminData.messages.length)$("pub-ms").innerHTML='<li class="empty">مفيش رسائل لسه.</li>';
+}
+function applyAdminData(raw){let d=cleanData(raw),j=JSON.stringify(d);if(j!==lastAdminJson){lastAdminJson=j;adminData=d;renderAdminData()}}
+function changeAdminData(fn){if(!isAdmin)return Promise.resolve();return loadOne(DATA_KEY).then(raw=>{let d=cleanData(raw);fn(d);return saveOne(DATA_KEY,d).then(()=>{lastAdminJson=JSON.stringify(d);adminData=d;renderAdminData()})}).catch(()=>toast("ما اتحفظش. جرب تاني."))}
+function renderAdmin(){ $("admin-btn").classList.toggle("is-admin",isAdmin);$("admin-btn").textContent=isAdmin?"قائمة الأدمن":"أدمن";if(!isAdmin)$("admin-menu").hidden=true;Object.values(panels).forEach(p=>p.renderLog())}
+$("admin-btn").onclick=async()=>{if(!isAdmin){if(await ask("admin")){isAdmin=true;renderAdmin();$("admin-menu").hidden=false}}else $("admin-menu").hidden=!$("admin-menu").hidden};
+$("admin-exit").onclick=()=>{isAdmin=false;renderAdmin()};
+document.addEventListener("click",e=>{if(!$("admin-menu").hidden&&!e.target.closest(".admin"))$("admin-menu").hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(gatePending)closeGate(false);$("admin-menu").hidden=true}});
+$("sc-add").onclick=()=>{let name=$("sc-name").value.trim(),start=$("sc-start").value,end=$("sc-end").value,day=+$("sc-day").value;if(!isAdmin)return;if(!name||!start||!end||start===end){toast("اكتب اسم الموعد ووقت بداية ونهاية مختلفين.");return}changeAdminData(d=>d.schedule.push({id:newId(),name,day,start,end})).then(()=>{$("sc-name").value=""})};
+$("ms-send").onclick=()=>{let text=$("ms-text").value.trim();if(!isAdmin||!text)return;changeAdminData(d=>{d.messages.unshift({id:newId(),to:$("ms-to").value,text,t:Date.now()});d.messages=d.messages.slice(0,50)}).then(()=>$("ms-text").value="")};
+function editTime(mode){if(!isAdmin)return;let v=parseTime($("ae-val").value);if(v===null||(mode==="set"&&v<0)){ $("ae-msg").textContent="الوقت مش مفهوم.";return}let p=panels[$("ae-who").value];p.act(s=>{let target=Math.max(0,mode==="add"?cur(s)+v:v);s.base=target;s.startedAt=Date.now();addLog(s,mode==="set"?"أدمن ضبط الوقت":(v<0?"أدمن خصم ":"أدمن أضاف ")+format(Math.abs(v)),target)}).then(()=>{$("ae-msg").textContent="تم تعديل الوقت";$("ae-val").value=""})}
+$("ae-add").onclick=()=>editTime("add");$("ae-set").onclick=()=>editTime("set");
+function setup(el){
+ let key=el.dataset.timer,time=el.querySelector(".time"),toggle=el.querySelector(".toggle"),reset=el.querySelector(".reset"),status=el.querySelector(".status-text"),log=el.querySelector(".log"),st=normalize(null),loaded=false,busy=0,lastJson="",raf=0;
+ function draw(){time.textContent=format(cur(st))}
+ function loop(){draw();if(st.running)raf=requestAnimationFrame(loop)}
+ function ui(){let state=st.running?"running":st.base>0?"paused":"idle";el.dataset.state=state;status.textContent=loaded?(state==="running"?"شغال":state==="paused"?"واقف":"جاهز"):"بيتحمل...";toggle.textContent=st.running?"إيقاف مؤقت":st.base>0?"كمل":"ابدأ";toggle.disabled=!loaded;reset.disabled=!loaded||state==="idle"}
+ function renderLog(){log.textContent="";if(!st.log.length){let li=document.createElement("li");li.className="empty";li.textContent="لسه محدش داس هنا.";log.append(li);return}st.log.forEach(item=>{let li=document.createElement("li"),a=document.createElement("b"),c=document.createElement("span");a.textContent=item.a;c.className="clock";c.textContent=clock(item.t)+" · "+day(item.t);li.append(a,c);if(typeof item.e==="number"){let d=document.createElement("span");d.className="muted";d.textContent="المدة "+format(item.e);li.append(d)}if(isAdmin){let b=document.createElement("button");b.className="del";b.textContent="مسح";b.onclick=()=>act(s=>s.log=s.log.filter(x=>x.id!==item.id));li.append(b)}log.append(li)})}
+ function refresh(){lastJson=JSON.stringify(st);draw();ui();renderLog();cancelAnimationFrame(raf);if(st.running)raf=requestAnimationFrame(loop)}
+ function act(mutator){busy++;return loadOne(key).then(raw=>{let s=normalize(raw);mutator(s);return saveOne(key,s).then(()=>{st=s;loaded=true;setNet(true);refresh()})}).catch(err=>{setNet(false);toast("الضغطة ما اتسجلتش. جرب تاني. ("+(err.message||err)+")")}).then(()=>{busy--})}
+ function sync(raw){if(busy)return;let s=normalize(raw);if(!loaded||JSON.stringify(s)!==lastJson){st=s;loaded=true;refresh()}}
+ async function toggleAction(){let appointment=activeAppointment();if(appointment&&!st.running){if(!await ask("admin","موعد "+appointment.name+" شغال. اكتب باسورد الأدمن 771 للتشغيل"))return}else if(!await ask(key))return;
+ act(s=>{if(s.running){s.base=cur(s);s.running=false;addLog(s,"إيقاف مؤقت",s.base)}else{s.startedAt=Date.now();s.running=true;addLog(s,appointment&&!st.running?"تشغيل بإذن الأدمن أثناء "+appointment.name:s.base>0?"كمل":"ابدأ",s.base)}})}
+ toggle.onclick=toggleAction;
+ reset.onclick=async()=>{if(!await ask(key))return;act(s=>{addLog(s,"تصفير",cur(s));s.base=0;s.startedAt=0;s.running=false})};
+ ui();renderLog();return{sync,act,renderLog,getState:()=>st};
+}
+function poll(){loadAll().then(rows=>{setNet(true);let seen={};(rows||[]).forEach(r=>{seen[r.id]=true;if(r.id===DATA_KEY)applyAdminData(r.state);else if(panels[r.id])panels[r.id].sync(r.state)});Object.keys(panels).forEach(k=>{if(!seen[k])panels[k].sync(null)});if(!seen[DATA_KEY])applyAdminData(null);enforceAppointment()}).catch(()=>setNet(false))}
+let lastAppointmentKey="";
+function enforceAppointment(){
+ const it=activeAppointment(),key=it?it.id+"|"+new Date().toDateString():"";
+ if(!it){lastAppointmentKey="";return}
+ if(key===lastAppointmentKey)return;
+ lastAppointmentKey=key;
+ Object.keys(panels).forEach(k=>panels[k].act(s=>{if(s.running){s.base=cur(s);s.running=false;addLog(s,"إيقاف تلقائي: "+it.name,s.base)}}));
+ toast("بدأ موعد "+it.name+" — تم إيقاف العدادين تلقائيًا.");
+}
+function startApp(){if(started)return;started=true;document.querySelectorAll("[data-timer]").forEach(el=>panels[el.dataset.timer]=setup(el));poll();setInterval(poll,POLL_MS);setInterval(()=>{let it=activeAppointment();if(it)enforceAppointment()},1000)}
+let remembered=false;try{remembered=sessionStorage.getItem(SESSION_KEY)==="1"}catch(_){}if(remembered){$("login").hidden=true;$("app").hidden=false;startApp()}else setTimeout(()=>$("login-user").focus(),0);
 })();
 </script>
-</body>
-</html>
+</body></html>

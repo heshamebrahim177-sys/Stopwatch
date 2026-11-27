@@ -14,7 +14,7 @@
 <body>
 <main class="wrap" id="app" hidden>
 <header class="top"><div><h1>ستوب ووتش</h1><p class="sub" dir="ltr" style="text-align:right">Created by Hisham Ibrahim</p><p class="net" id="net">بيتصل بالسيرفر...</p></div>
-<div class="admin"><button class="btn ghost admin-btn" id="admin-btn" type="button">أدمن</button><div class="admin-menu" id="admin-menu" hidden>
+<div class="admin"><button class="btn ghost admin-btn" id="admin-btn" type="button" aria-label="أدمن">👑</button><div class="admin-menu" id="admin-menu" hidden>
 <p class="hint">وضع الأدمن شغال.</p>
 <div class="admin-edit"><p class="admin-title">تعديل الوقت</p><select id="ae-who"><option value="hisham">هشام</option><option value="bishoy">بيشوي</option></select><input id="ae-val" placeholder="05:30 أو -01:00"><p class="hint">دقائق:ثواني أو ساعات:دقائق:ثواني. استخدم السالب للخصم.</p><div class="two"><button class="btn main" id="ae-add">إضافة للوقت</button><button class="btn ghost" id="ae-set">ضبط الوقت</button></div><p class="hint" id="ae-msg"></p></div>
 <div class="admin-edit"><p class="admin-title">جدول المواعيد الأسبوعي</p><input id="sc-name" placeholder="اسم الموعد، مثلاً: فطار"><select id="sc-day"><option value="0">السبت</option><option value="1">الأحد</option><option value="2">الاثنين</option><option value="3">الثلاثاء</option><option value="4">الأربعاء</option><option value="5">الخميس</option><option value="6">الجمعة</option></select><label class="hint">وقت البداية</label><input id="sc-start" type="time"><label class="hint">وقت النهاية</label><input id="sc-end" type="time"><button class="btn main" id="sc-add">إضافة الموعد</button><p class="hint">يتكرر الموعد أسبوعيًا. العدادان يتوقفان عند البداية ويُمنع استكمالهما حتى النهاية إلا بإدخال باسورد الأدمن.</p><ul class="mini" id="sc-list"></ul></div>
@@ -91,7 +91,7 @@ function renderAdminData(){
 }
 function applyAdminData(raw){let d=cleanData(raw),j=JSON.stringify(d);if(j!==lastAdminJson){lastAdminJson=j;adminData=d;renderAdminData()}}
 function changeAdminData(fn){if(!isAdmin)return Promise.resolve();return loadOne(DATA_KEY).then(raw=>{let d=cleanData(raw);fn(d);return saveOne(DATA_KEY,d).then(()=>{lastAdminJson=JSON.stringify(d);adminData=d;renderAdminData()})}).catch(()=>toast("ما اتحفظش. جرب تاني."))}
-function renderAdmin(){ $("admin-btn").classList.toggle("is-admin",isAdmin);$("admin-btn").textContent=isAdmin?"قائمة الأدمن":"أدمن";if(!isAdmin)$("admin-menu").hidden=true;Object.values(panels).forEach(p=>p.renderLog())}
+function renderAdmin(){ $("admin-btn").classList.toggle("is-admin",isAdmin);$("admin-btn").textContent="👑";if(!isAdmin)$("admin-menu").hidden=true;Object.values(panels).forEach(p=>p.renderLog())}
 $("admin-btn").onclick=async()=>{if(!isAdmin){if(await ask("admin")){isAdmin=true;renderAdmin();$("admin-menu").hidden=false}}else $("admin-menu").hidden=!$("admin-menu").hidden};
 $("admin-exit").onclick=()=>{isAdmin=false;renderAdmin()};
 function confirmClearLog(buttonId,key,label){
@@ -177,5 +177,8 @@ function enforceAppointment(){
 function startApp(){if(started)return;started=true;document.querySelectorAll("[data-timer]").forEach(el=>panels[el.dataset.timer]=setup(el));poll();setInterval(poll,POLL_MS);setInterval(()=>{let it=activeAppointment();if(it)enforceAppointment()},1000)}
 let remembered=false;try{remembered=sessionStorage.getItem(SESSION_KEY)==="1"}catch(_){}if(remembered){$("login").hidden=true;$("app").hidden=false;startApp()}else setTimeout(()=>$("login-user").focus(),0);
 })();
+</script>
+<script>
+(function(){var ctx=null,bus=null;document.addEventListener("click",function(e){var el=e.target;if(!(el&&el.closest&&el.closest("button, a.off-btn, [role=button], .btn")))return;try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!ctx){ctx=new AC();var comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.knee.value=6;comp.ratio.value=20;comp.attack.value=0.001;comp.release.value=0.12;var makeup=ctx.createGain();makeup.gain.value=2.6;var shaper=ctx.createWaveShaper();var curve=new Float32Array(65536);for(var i=0;i<curve.length;i++){var x=i*2/(curve.length-1)-1;curve[i]=Math.tanh(x*2)}shaper.curve=curve;shaper.oversample="4x";var master=ctx.createGain();master.gain.value=0.95;comp.connect(makeup);makeup.connect(shaper);shaper.connect(master);master.connect(ctx.destination);bus=comp}if(ctx.state==="suspended")ctx.resume();var t=ctx.currentTime;function tone(type,f0,f1,peak,dur){var o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur*0.7);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+0.004);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(bus);o.start(t);o.stop(t+dur+0.02)}tone("sine",880,560,0.8,0.14);tone("triangle",1320,840,0.5,0.12);tone("square",1800,1200,0.18,0.04)}catch(x){}},true)})();
 </script>
 </body></html>

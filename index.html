@@ -12,11 +12,14 @@
 :root{--bg:#f5f1fb;--surface:#fff;--fg:#241538;--muted:#6b5b82;--line:#ddd2ee;--site:#7c3aed;--hisham:#6d28d9;--bishoy:#a21caf;--admin:#f5b800;--bad:#b3261e;--ok:#1b7f4b;--font:"IBM Plex Sans Arabic",Tahoma,sans-serif;--digits:"JetBrains Mono",monospace}
 @media(prefers-color-scheme:dark){:root{--bg:#150d22;--surface:#1f1432;--fg:#efe8fa;--muted:#a898c2;--line:#33244d;--site:#a78bfa;--hisham:#a78bfa;--bishoy:#fbcf3a;--admin:#fbcf3a;--bad:#ff8a80;--ok:#5fd09a;color-scheme:dark}}
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;padding:24px 14px 40px;background:var(--bg);color:var(--fg);font-family:var(--font)}.wrap{max-width:900px;margin:auto}.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:20px}h1{margin:0;color:var(--site);font-size:1.5rem}.sub{margin:4px 0;color:var(--muted)}.net{font-size:.85rem;color:var(--bad)}.net[data-on="1"]{color:var(--ok)}.grid,.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:18px;display:flex;flex-direction:column;gap:15px;min-width:0}.panel.hisham{--accent:var(--hisham)}.panel.bishoy{--accent:var(--bishoy)}.head{display:flex;justify-content:space-between;align-items:center}.name{margin:0;color:var(--accent,var(--site));font-size:1.2rem}.status{color:var(--muted);font-size:.85rem}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin-left:5px}.panel[data-state=running] .dot{background:var(--accent)}.time{direction:ltr;text-align:center;font:700 clamp(2rem,8vw,3.4rem)/1.2 var(--digits);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent,var(--fg))}.actions{display:grid;grid-template-columns:2fr 1fr;gap:9px}.btn{font:600 .95rem var(--font);border:1px solid transparent;border-radius:10px;min-height:45px;padding:8px 13px;cursor:pointer}.btn:disabled{opacity:.45;cursor:default}.main{background:var(--accent,var(--site));color:white}.ghost{background:transparent;color:var(--fg);border-color:var(--line)}.admin-btn.is-admin{background:var(--admin);color:#2a1f00}.admin{position:relative}.admin-menu{position:absolute;z-index:8;top:calc(100% + 8px);left:0;width:min(330px,calc(100vw - 28px));max-height:80vh;overflow:auto;padding:12px;background:var(--surface);border:2px solid var(--admin);border-radius:12px;display:flex;flex-direction:column;gap:9px;box-shadow:0 8px 24px #0003}.admin-menu input,.admin-menu select,.gate input{font:inherit;min-height:43px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--bg);color:var(--fg);width:100%}.admin-menu input[type=time]{direction:ltr}.admin-menu .btn{width:100%}.admin-edit{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}.admin-title{font-weight:700;margin:0}.hint{font-size:.82rem;color:var(--muted);margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.log-title{font-size:.85rem;color:var(--muted);margin:0}.log,.pub,.mini{list-style:none;margin:0;padding:0;max-height:190px;overflow:auto;border-top:1px solid var(--line)}.log li,.pub li,.mini li{padding:8px 0;border-bottom:1px solid var(--line);font-size:.88rem;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.log .clock,.ltr{direction:ltr;font: .8rem var(--digits)}.muted{color:var(--muted)}.del{margin-right:auto;background:transparent;color:var(--bad);border:1px solid var(--admin);border-radius:7px;padding:5px 10px}.empty{color:var(--muted)}.info{margin-top:15px}.info .panel{gap:10px}.info .name{color:var(--site)}.gate{position:fixed;inset:0;z-index:20;background:#14091dbb;display:flex;align-items:center;justify-content:center;padding:15px}.gate-box{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:20px;width:min(350px,100%);display:flex;flex-direction:column;gap:12px}.gate-box p{margin:0;font-weight:700}.gate-box .err{color:var(--bad);font-weight:400;font-size:.9rem}.gate-box input{text-align:center;direction:ltr;font-size:1.15rem}.gate-row{display:grid;grid-template-columns:2fr 1fr;gap:8px}.toast{position:fixed;z-index:40;bottom:18px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 15px;border-radius:9px;max-width:calc(100% - 25px);text-align:center;font-size:.9rem}
+
+#login-log-panel{margin:12px 0}.login-log-row{display:grid;gap:4px;padding:8px;border-bottom:1px solid var(--line)}.login-log-row small{color:var(--muted)}
 </style>
 </head>
 <body>
 <main class="wrap" id="app" hidden>
 <header class="top"><div><h1>ستوب ووتش</h1><p class="sub" dir="ltr" style="text-align:right">Created by Hisham Ibrahim</p><p class="net" id="net">بيتصل بالسيرفر...</p></div>
+<button class="btn ghost" id="login-log-btn" type="button" aria-label="سجل الدخول">📱 سجل الدخول</button>
 <div class="admin"><button class="btn ghost admin-btn" id="admin-btn" type="button" aria-label="أدمن">👑</button><div class="admin-menu" id="admin-menu" hidden>
 <p class="hint">وضع الأدمن شغال.</p>
 <div class="admin-edit"><p class="admin-title">تعديل الوقت</p><select id="ae-who"><option value="hisham">هشام</option><option value="bishoy">بيشوي</option></select><input id="ae-val" placeholder="05:30 أو -01:00"><p class="hint">دقائق:ثواني أو ساعات:دقائق:ثواني. استخدم السالب للخصم.</p><div class="two"><button class="btn main" id="ae-add">إضافة للوقت</button><button class="btn ghost" id="ae-set">ضبط الوقت</button></div><p class="hint" id="ae-msg"></p></div>
@@ -24,6 +27,7 @@
 <div class="admin-edit"><p class="admin-title">الرسائل</p><select id="ms-to"><option>الكل</option><option>هشام</option><option>بيشوي</option></select><input id="ms-text" placeholder="اكتب الرسالة"><button class="btn main" id="ms-send">إرسال</button><ul class="mini" id="ms-list"></ul></div>
 <div class="admin-edit"><button class="btn ghost" id="clear-hisham">مسح سجل هشام كله</button><button class="btn ghost" id="clear-bishoy">مسح سجل بيشوي كله</button><button class="btn ghost" id="admin-exit">خروج من الأدمن</button></div>
 </div></div></header>
+<section class="panel" id="login-log-panel" hidden><h2 class="name">سجل الدخول والاستخدام</h2><p class="hint" id="login-log-count"></p><ul class="pub" id="login-log-list"></ul><button class="btn ghost" id="login-log-close" type="button">إغلاق</button></section>
 <div class="grid">
 <section class="panel hisham" data-timer="hisham"><div class="head"><h2 class="name">هشام</h2><span class="status"><i class="dot"></i><span class="status-text">بيتحمل...</span></span></div><div class="time">00:00.00</div><div class="actions"><button class="btn main toggle" disabled>ابدأ</button><button class="btn ghost reset" disabled>تصفير</button></div><p class="log-title">سجل الضغطات</p><ul class="log"></ul></section>
 <section class="panel bishoy" data-timer="bishoy"><div class="head"><h2 class="name">بيشوي</h2><span class="status"><i class="dot"></i><span class="status-text">بيتحمل...</span></span></div><div class="time">00:00.00</div><div class="actions"><button class="btn main toggle" disabled>ابدأ</button><button class="btn ghost reset" disabled>تصفير</button></div><p class="log-title">سجل الضغطات</p><ul class="log"></ul></section>
@@ -38,7 +42,7 @@
 </div>
 <ul class="pub" id="pub-ms"></ul></section></div>
 </main>
-<div class="gate" id="login"><form class="gate-box" id="login-box"><p>سجل دخول للموقع</p><input id="login-user" placeholder="اليوزر" autocomplete="username"><input id="login-pass" type="password" placeholder="الباسورد" autocomplete="current-password"><p class="err" id="login-err" hidden>اليوزر أو الباسورد غلط.</p><button class="btn main">دخول</button></form></div>
+<div class="gate" id="login"><form class="gate-box" id="login-box"><p>سجل دخول للموقع</p><p class="hint">الموقع بيسجل وقت الدخول، عنوان الشبكة العام، وأزرار الاستخدام المهمة. مش بيسجل كلمات السر أو نص الرسائل.</p><input id="login-user" placeholder="اليوزر" autocomplete="username"><input id="login-pass" type="password" placeholder="الباسورد" autocomplete="current-password"><p class="err" id="login-err" hidden>اليوزر أو الباسورد غلط.</p><button class="btn main">دخول</button></form></div>
 <div class="gate" id="gate" hidden><form class="gate-box" id="gate-box"><p id="gate-title">اكتب الباسورد</p><input id="gate-pass" type="password" inputmode="numeric" autocomplete="off"><p class="err" id="gate-err" hidden>الباسورد غلط، جرب تاني.</p><div class="gate-row"><button class="btn main">تأكيد</button><button class="btn ghost" type="button" id="gate-cancel">إلغاء</button></div></form></div>
 <div class="toast" id="toast" hidden></div>
 <script>
@@ -61,6 +65,13 @@ function addLog(s,a,e){s.log.unshift({id:newId(),a,t:Date.now(),e});if(s.log.len
 function api(q,opt={}){opt.headers=Object.assign({apikey:SUPABASE_KEY},opt.headers||{});return fetch(TABLE+q,opt).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.text().then(t=>t?JSON.parse(t):null)})}
 const loadAll=()=>api("?select=id,state"),loadOne=k=>api("?select=state&id=eq."+encodeURIComponent(k)).then(r=>r&&r[0]?r[0].state:null);
 function saveOne(k,state){return api("?on_conflict=id",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:k,state,updated_at:new Date().toISOString()})})}
+function eventSession(){try{let v=sessionStorage.getItem("event_session");if(!v){v=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));sessionStorage.setItem("event_session",v)}return v}catch(_){return Date.now().toString(36)+Math.random().toString(36).slice(2)}}
+let observedIp=null, ipPromise=null;
+function getObservedIp(){if(observedIp)return Promise.resolve(observedIp);if(!ipPromise)ipPromise=fetch("https://api.ipify.org?format=json").then(r=>r.ok?r.json():null).then(v=>{observedIp=v&&v.ip||null;return observedIp}).catch(()=>null);return ipPromise}
+function trackEvent(action){getObservedIp().then(ip=>fetch(SUPABASE_URL+"/rest/v1/rpc/log_site_event",{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_session:eventSession(),p_action:action,p_ip:ip})})).catch(()=>{})}
+async function showLoginEvents(){let pin=window.prompt("اكتب رقم PIN الخاص بسجل الدخول");if(!pin)return;try{let r=await fetch(SUPABASE_URL+"/rest/v1/rpc/read_login_events",{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_pin:pin})});if(!r.ok)throw Error("PIN غير صحيح أو فيه مشكلة اتصال");let d=await r.json();$("login-log-count").textContent="عدد مرات تسجيل الدخول: "+(d.login_count||0);let ul=$("login-log-list");ul.textContent="";(d.events||[]).forEach(x=>{let li=document.createElement("li"),a=document.createElement("b"),t=document.createElement("small"),ip=document.createElement("small");li.className="login-log-row";a.textContent=x.action==="login"?"تسجيل دخول":"استخدام: "+x.action;t.textContent=new Date(x.created_at).toLocaleString("ar-EG");ip.textContent="IP الشبكة: "+(x.ip||"غير متاح");li.append(a,t,ip);ul.append(li)});$("login-log-panel").hidden=false}catch(e){alert(e.message||"تعذر فتح السجل")}}
+$("login-log-btn").onclick=showLoginEvents;
+$("login-log-close").onclick=()=>$("login-log-panel").hidden=true;
 function toast(t){$("toast").textContent=t;$("toast").hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").hidden=true,3500)}
 function setNet(on){$("net").dataset.on=on?"1":"0";$("net").textContent=on?"متصل، والعدادين متزامنين.":"مفيش اتصال بالسيرفر، بنحاول تاني..."}
 function ask(key,title){return new Promise(resolve=>{gatePending={key,resolve};$("gate-title").textContent=title||("اكتب باسورد "+PEOPLE[key].name);$("gate-pass").value="";$("gate-err").hidden=true;$("gate").hidden=false;setTimeout(()=>$("gate-pass").focus(),0)})}
@@ -68,7 +79,7 @@ let gatePending=null;
 function closeGate(ok){let p=gatePending;gatePending=null;$("gate").hidden=true;if(p)p.resolve(ok)}
 $("gate-box").addEventListener("submit",e=>{e.preventDefault();if(!gatePending)return;let key=gatePending.key;if($("gate-pass").value.trim()===PEOPLE[key].pass)closeGate(true);else{$("gate-err").hidden=false;$("gate-pass").value="";$("gate-pass").focus()}});
 $("gate-cancel").onclick=()=>closeGate(false);
-$("login-box").addEventListener("submit",e=>{e.preventDefault();if($("login-user").value.trim().toLowerCase()===SITE_USER&&$("login-pass").value.trim()===SITE_PASS){try{sessionStorage.setItem(SESSION_KEY,"1")}catch(_){}$("login").hidden=true;$("app").hidden=false;startApp()}else{$("login-err").hidden=false;$("login-pass").value=""}});
+$("login-box").addEventListener("submit",e=>{e.preventDefault();if($("login-user").value.trim().toLowerCase()===SITE_USER&&$("login-pass").value.trim()===SITE_PASS){try{sessionStorage.setItem(SESSION_KEY,"1")}catch(_){}trackEvent("login");$("login").hidden=true;$("app").hidden=false;startApp()}else{$("login-err").hidden=false;$("login-pass").value=""}});
 function activeAppointment(now=Date.now()){
  const d=new Date(now),dow=(d.getDay()+1)%7,minute=d.getHours()*60+d.getMinutes();
  for(const it of adminData.schedule){let [sh,sm]=it.start.split(":").map(Number),[eh,em]=it.end.split(":").map(Number),a=sh*60+sm,b=eh*60+em;
@@ -111,14 +122,15 @@ confirmClearLog("clear-bishoy","bishoy","بيشوي");
 
 document.addEventListener("click",e=>{if(!$("admin-menu").hidden&&!e.target.closest(".admin"))$("admin-menu").hidden=true});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(gatePending)closeGate(false);$("admin-menu").hidden=true}});
-$("sc-add").onclick=()=>{let name=$("sc-name").value.trim(),start=$("sc-start").value,end=$("sc-end").value,day=+$("sc-day").value;if(!isAdmin)return;if(!name||!start||!end||start===end){toast("اكتب اسم الموعد ووقت بداية ونهاية مختلفين.");return}changeAdminData(d=>d.schedule.push({id:newId(),name,day,start,end})).then(()=>{$("sc-name").value=""})};
-$("ms-send").onclick=()=>{let text=$("ms-text").value.trim();if(!isAdmin||!text)return;changeAdminData(d=>{d.messages.unshift({id:newId(),to:$("ms-to").value,text,t:Date.now()});d.messages=d.messages.slice(0,50)}).then(()=>$("ms-text").value="")};
+$("sc-add").onclick=()=>{let name=$("sc-name").value.trim(),start=$("sc-start").value,end=$("sc-end").value,day=+$("sc-day").value;if(!isAdmin)return;if(!name||!start||!end||start===end){toast("اكتب اسم الموعد ووقت بداية ونهاية مختلفين.");return}(trackEvent("admin_schedule_add"),changeAdminData(d=>d.schedule.push({id:newId(),name,day,start,end}))).then(()=>{$("sc-name").value=""})};
+$("ms-send").onclick=()=>{let text=$("ms-text").value.trim();if(!isAdmin||!text)return;trackEvent("admin_message_send");changeAdminData(d=>{d.messages.unshift({id:newId(),to:$("ms-to").value,text,t:Date.now()});d.messages=d.messages.slice(0,50)}).then(()=>$("ms-text").value="")};
 function sendParticipantMessage(){
  const from=$("chat-from").value,text=$("chat-text").value.trim();
  if(!text){toast("اكتب الرسالة الأول.");return}
  const to=from==="hisham"?"بيشوي":"هشام";
  ask(from,"اكتب باسورد "+PEOPLE[from].name+" لإرسال الرسالة").then(ok=>{
   if(!ok)return;
+  trackEvent("chat_message_send");
   loadOne(DATA_KEY).then(raw=>{
    const d=cleanData(raw);
    d.messages.unshift({id:newId(),from:PEOPLE[from].name,to,text,t:Date.now()});
@@ -133,7 +145,7 @@ function sendParticipantMessage(){
 $("chat-send").onclick=sendParticipantMessage;
 $("chat-text").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();sendParticipantMessage()}});
 
-function editTime(mode){if(!isAdmin)return;let v=parseTime($("ae-val").value);if(v===null||(mode==="set"&&v<0)){ $("ae-msg").textContent="الوقت مش مفهوم.";return}let p=panels[$("ae-who").value];p.act(s=>{let target=Math.max(0,mode==="add"?cur(s)+v:v);s.base=target;s.startedAt=Date.now();addLog(s,mode==="set"?"أدمن ضبط الوقت":(v<0?"أدمن خصم ":"أدمن أضاف ")+format(Math.abs(v)),target)}).then(()=>{$("ae-msg").textContent="تم تعديل الوقت";$("ae-val").value=""})}
+function editTime(mode){if(!isAdmin)return;let v=parseTime($("ae-val").value);if(v===null||(mode==="set"&&v<0)){ $("ae-msg").textContent="الوقت مش مفهوم.";return}trackEvent("admin_time_adjust");let p=panels[$("ae-who").value];p.act(s=>{let target=Math.max(0,mode==="add"?cur(s)+v:v);s.base=target;s.startedAt=Date.now();addLog(s,mode==="set"?"أدمن ضبط الوقت":(v<0?"أدمن خصم ":"أدمن أضاف ")+format(Math.abs(v)),target)}).then(()=>{$("ae-msg").textContent="تم تعديل الوقت";$("ae-val").value=""})}
 $("ae-add").onclick=()=>editTime("add");$("ae-set").onclick=()=>editTime("set");
 function setup(el){
  let key=el.dataset.timer,time=el.querySelector(".time"),toggle=el.querySelector(".toggle"),reset=el.querySelector(".reset"),status=el.querySelector(".status-text"),log=el.querySelector(".log"),st=normalize(null),loaded=false,busy=0,lastJson="",raf=0;
@@ -153,9 +165,10 @@ function setup(el){
  function act(mutator){busy++;return loadOne(key).then(raw=>{let s=normalize(raw);mutator(s);return saveOne(key,s).then(()=>{st=s;loaded=true;setNet(true);refresh()})}).catch(err=>{setNet(false);toast("الضغطة ما اتسجلتش. جرب تاني. ("+(err.message||err)+")")}).then(()=>{busy--})}
  function sync(raw){if(busy)return;let s=normalize(raw);if(!loaded||JSON.stringify(s)!==lastJson){st=s;loaded=true;refresh()}}
  async function toggleAction(){let appointment=activeAppointment();if(appointment&&!st.running){if(!await ask("admin","موعد "+appointment.name+" شغال. اكتب باسورد الأدمن للتشغيل"))return}else if(!await ask(key))return;
+ trackEvent("timer_"+(st.running?"pause":"start")+"_"+key);
  act(s=>{if(s.running){s.base=cur(s);s.running=false;addLog(s,"إيقاف مؤقت",s.base)}else{s.startedAt=Date.now();s.running=true;addLog(s,appointment&&!st.running?"تشغيل بإذن الأدمن أثناء "+appointment.name:s.base>0?"كمل":"ابدأ",s.base)}})}
  toggle.onclick=toggleAction;
- reset.onclick=async()=>{if(!await ask(key))return;act(s=>{addLog(s,"تصفير",cur(s));s.base=0;s.startedAt=0;s.running=false})};
+ reset.onclick=async()=>{if(!await ask(key))return;trackEvent("timer_reset_"+key);act(s=>{addLog(s,"تصفير",cur(s));s.base=0;s.startedAt=0;s.running=false})};
  ui();renderLog();return{sync,act,renderLog,getState:()=>st};
 }
 function poll(){loadAll().then(rows=>{setNet(true);let seen={};(rows||[]).forEach(r=>{seen[r.id]=true;if(r.id===DATA_KEY)applyAdminData(r.state);else if(panels[r.id])panels[r.id].sync(r.state)});Object.keys(panels).forEach(k=>{if(!seen[k])panels[k].sync(null)});if(!seen[DATA_KEY])applyAdminData(null);enforceAppointment()}).catch(()=>setNet(false))}

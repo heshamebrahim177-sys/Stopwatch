@@ -131,6 +131,14 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; color: var(--site); }
 }
 .log .del:focus-visible { outline: 3px solid var(--admin); outline-offset: 2px; }
 
+.info { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.info .panel { gap: 12px; }
+.info .name { color: var(--site); }
+.pub { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; max-height: 220px; overflow-y: auto; border-top: 1px solid var(--line); }
+.pub li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.pub .meta { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+.pub .empty { color: var(--muted); border-bottom: 0; }
+
 .gate { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(14, 6, 26, 0.65); }
 #login { z-index: 40; background: var(--bg); }
 .gate-box {
@@ -248,6 +256,17 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; color: var(--site); }
         <p class="log-title">سجل الضغطات</p>
         <ul class="log"></ul>
       </div>
+    </section>
+  </div>
+
+  <div class="info">
+    <section class="panel" aria-label="جدول الأيام">
+      <h2 class="name">جدول الأيام</h2>
+      <ul class="pub" id="pub-sc"></ul>
+    </section>
+    <section class="panel" aria-label="الرسائل">
+      <h2 class="name">الرسائل</h2>
+      <ul class="pub" id="pub-ms"></ul>
     </section>
   </div>
 </main>
@@ -484,7 +503,6 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; color: var(--site); }
     adminBtn.textContent = isAdmin ? "قائمة الأدمن" : "أدمن";
     if (!isAdmin) closeMenu();
     Object.keys(panels).forEach(function (k) { panels[k].renderLog(); });
-    if (isAdmin) loadAdminData();
   }
 
   adminBtn.addEventListener("click", function () {
@@ -571,12 +589,15 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; color: var(--site); }
     if (e.key === "Enter") { e.preventDefault(); editTime("add"); }
   });
 
-  /* ---------- admin: schedule + messages ---------- */
+  /* ---------- schedule + messages (shown to everyone, edited by admin) ---------- */
   var DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
   var DATA_KEY = "admin_data";
   var adminData = { schedule: [], messages: [] };
+  var lastAdminJson = "";
   var scList = document.getElementById("sc-list");
   var msList = document.getElementById("ms-list");
+  var pubSc = document.getElementById("pub-sc");
+  var pubMs = document.getElementById("pub-ms");
 
   function cleanData(raw) {
     var d = { schedule: [], messages: [] };
@@ -591,6 +612,12 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; color: var(--site); }
     var h = parseInt(p[0], 10);
     return (h % 12 || 12) + ":" + p[1] + " " + (h < 12 ? "ص" : "م");
   }
+  function scText(it) {
+    return DAYS[it.day] + " · " + time12(it.time) + (it.note ? " — " + it.note : "");
+  }
+  function msText(it) {
+    return "إلى " + it.to + ": " + it.text;
+  }
   function miniItem(list, text, onDelete) {
     var li = document.createElement("li");
     var span = document.createElement("span");
@@ -604,33 +631,60 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; color: var(--site); }
     li.appendChild(x);
     list.appendChild(li);
   }
+  function pubItem(list, text, meta) {
+    var li = document.createElement("li");
+    li.appendChild(document.createTextNode(text));
+    if (meta) {
+      var m = document.createElement("span");
+      m.className = "meta";
+      m.textContent = meta;
+      li.appendChild(m);
+    }
+    list.appendChild(li);
+  }
+  function pubEmpty(list, text) {
+    var li = document.createElement("li");
+    li.className = "empty";
+    li.textContent = text;
+    list.appendChild(li);
+  }
   function renderAdminData() {
     scList.textContent = "";
     msList.textContent = "";
-    adminData.schedule.slice().sort(function (a, b) {
+    pubSc.textContent = "";
+    pubMs.textContent = "";
+    var sorted = adminData.schedule.slice().sort(function (a, b) {
       return a.day - b.day || (a.time < b.time ? -1 : 1);
-    }).forEach(function (it) {
-      miniItem(scList, DAYS[it.day] + " · " + time12(it.time) + (it.note ? " — " + it.note : ""), function () {
+    });
+    sorted.forEach(function (it) {
+      miniItem(scList, scText(it), function () {
         changeAdminData(function (d) { d.schedule = d.schedule.filter(function (x) { return x.id !== it.id; }); });
       });
+      pubItem(pubSc, scText(it));
     });
     adminData.messages.forEach(function (it) {
-      miniItem(msList, "إلى " + it.to + " (" + clock(it.t) + " · " + day(it.t) + "): " + it.text, function () {
+      miniItem(msList, msText(it), function () {
         changeAdminData(function (d) { d.messages = d.messages.filter(function (x) { return x.id !== it.id; }); });
       });
+      pubItem(pubMs, msText(it), clock(it.t) + " · " + day(it.t));
     });
+    if (!sorted.length) pubEmpty(pubSc, "مفيش مواعيد لسه.");
+    if (!adminData.messages.length) pubEmpty(pubMs, "مفيش رسائل لسه.");
   }
-  function loadAdminData() {
-    loadOne(DATA_KEY).then(function (raw) {
-      adminData = cleanData(raw);
-      renderAdminData();
-    }).catch(function () {});
+  function applyAdminData(raw) {
+    var d = cleanData(raw);
+    var j = JSON.stringify(d);
+    if (j === lastAdminJson) return;
+    lastAdminJson = j;
+    adminData = d;
+    renderAdminData();
   }
   function changeAdminData(fn) {
     return loadOne(DATA_KEY).then(function (raw) {
       var d = cleanData(raw);
       fn(d);
       return saveOne(DATA_KEY, d).then(function () {
+        lastAdminJson = JSON.stringify(d);
         adminData = d;
         renderAdminData();
       });
@@ -816,9 +870,11 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; color: var(--site); }
         var seen = {};
         (rows || []).forEach(function (r) {
           seen[r.id] = true;
-          if (panels[r.id]) panels[r.id].sync(r.state);
+          if (r.id === DATA_KEY) applyAdminData(r.state);
+          else if (panels[r.id]) panels[r.id].sync(r.state);
         });
         Object.keys(panels).forEach(function (k) { if (!seen[k]) panels[k].sync(null); });
+        if (!seen[DATA_KEY]) applyAdminData(null);
       })
       .catch(function () { setNet(false); });
   }

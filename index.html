@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ستوب ووتش</title>
+<title>مؤقت هشام</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 :root{--bg:#f5f1fb;--surface:#fff;--fg:#241538;--muted:#6b5b82;--line:#ddd2ee;--site:#7c3aed;--hisham:#6d28d9;--bishoy:#a21caf;--admin:#f5b800;--bad:#b3261e;--ok:#1b7f4b;--font:"IBM Plex Sans Arabic",Tahoma,sans-serif;--digits:"JetBrains Mono",monospace}
@@ -13,7 +13,7 @@
 </head>
 <body>
 <main class="wrap" id="app" hidden>
-<header class="top"><div><h1>ستوب ووتش</h1><p class="sub">كل عداد محمي بباسورد صاحبه، وكل ضغطة بتتسجل وبتظهر للاتنين.</p><p class="net" id="net">بيتصل بالسيرفر...</p></div>
+<header class="top"><div><h1>ستوب ووتش</h1><p class="sub" dir="ltr" style="text-align:right">Created by Hisham Ibrahim</p><p class="net" id="net">بيتصل بالسيرفر...</p></div>
 <div class="admin"><button class="btn ghost admin-btn" id="admin-btn" type="button">أدمن</button><div class="admin-menu" id="admin-menu" hidden>
 <p class="hint">وضع الأدمن شغال.</p>
 <div class="admin-edit"><p class="admin-title">تعديل الوقت</p><select id="ae-who"><option value="hisham">هشام</option><option value="bishoy">بيشوي</option></select><input id="ae-val" placeholder="05:30 أو -01:00"><p class="hint">دقائق:ثواني أو ساعات:دقائق:ثواني. استخدم السالب للخصم.</p><div class="two"><button class="btn main" id="ae-add">إضافة للوقت</button><button class="btn ghost" id="ae-set">ضبط الوقت</button></div><p class="hint" id="ae-msg"></p></div>
@@ -25,7 +25,15 @@
 <section class="panel hisham" data-timer="hisham"><div class="head"><h2 class="name">هشام</h2><span class="status"><i class="dot"></i><span class="status-text">بيتحمل...</span></span></div><div class="time">00:00.00</div><div class="actions"><button class="btn main toggle" disabled>ابدأ</button><button class="btn ghost reset" disabled>تصفير</button></div><p class="log-title">سجل الضغطات</p><ul class="log"></ul></section>
 <section class="panel bishoy" data-timer="bishoy"><div class="head"><h2 class="name">بيشوي</h2><span class="status"><i class="dot"></i><span class="status-text">بيتحمل...</span></span></div><div class="time">00:00.00</div><div class="actions"><button class="btn main toggle" disabled>ابدأ</button><button class="btn ghost reset" disabled>تصفير</button></div><p class="log-title">سجل الضغطات</p><ul class="log"></ul></section>
 </div>
-<div class="info"><section class="panel"><h2 class="name">جدول الأيام</h2><ul class="pub" id="pub-sc"></ul></section><section class="panel"><h2 class="name">الرسائل</h2><ul class="pub" id="pub-ms"></ul></section></div>
+<div class="info"><section class="panel"><h2 class="name">جدول الأيام</h2><ul class="pub" id="pub-sc"></ul></section><section class="panel"><h2 class="name">الرسائل</h2>
+<div class="admin-edit" style="border-top:0;padding-top:0">
+<label class="hint" for="chat-from">إرسال رسالة باسم</label>
+<select id="chat-from"><option value="hisham">هشام</option><option value="bishoy">بيشوي</option></select>
+<input id="chat-text" type="text" placeholder="اكتب رسالتك...">
+<button class="btn main" id="chat-send" type="button">إرسال الرسالة</button>
+<p class="hint">هتحتاج تكتب باسورد حسابك قبل الإرسال.</p>
+</div>
+<ul class="pub" id="pub-ms"></ul></section></div>
 </main>
 <div class="gate" id="login"><form class="gate-box" id="login-box"><p>سجل دخول للموقع</p><input id="login-user" placeholder="اليوزر" autocomplete="username"><input id="login-pass" type="password" placeholder="الباسورد" autocomplete="current-password"><p class="err" id="login-err" hidden>اليوزر أو الباسورد غلط.</p><button class="btn main">دخول</button></form></div>
 <div class="gate" id="gate" hidden><form class="gate-box" id="gate-box"><p id="gate-title">اكتب الباسورد</p><input id="gate-pass" type="password" inputmode="numeric" autocomplete="off"><p class="err" id="gate-err" hidden>الباسورد غلط، جرب تاني.</p><div class="gate-row"><button class="btn main">تأكيد</button><button class="btn ghost" type="button" id="gate-cancel">إلغاء</button></div></form></div>
@@ -59,7 +67,7 @@ $("gate-box").addEventListener("submit",e=>{e.preventDefault();if(!gatePending)r
 $("gate-cancel").onclick=()=>closeGate(false);
 $("login-box").addEventListener("submit",e=>{e.preventDefault();if($("login-user").value.trim().toLowerCase()===SITE_USER&&$("login-pass").value.trim()===SITE_PASS){try{sessionStorage.setItem(SESSION_KEY,"1")}catch(_){}$("login").hidden=true;$("app").hidden=false;startApp()}else{$("login-err").hidden=false;$("login-pass").value=""}});
 function activeAppointment(now=Date.now()){
- const d=new Date(now),dow=(d.getDay()+6)%7,minute=d.getHours()*60+d.getMinutes();
+ const d=new Date(now),dow=(d.getDay()+1)%7,minute=d.getHours()*60+d.getMinutes();
  for(const it of adminData.schedule){let [sh,sm]=it.start.split(":").map(Number),[eh,em]=it.end.split(":").map(Number),a=sh*60+sm,b=eh*60+em;
  if(a===b)continue;
  if(a<b&&it.day===dow&&minute>=a&&minute<b)return it;
@@ -74,7 +82,11 @@ function renderAdminData(){
  const sorted=adminData.schedule.slice().sort((a,b)=>a.day-b.day||a.start.localeCompare(b.start));
  const add=(ul,text,del)=>{let li=document.createElement("li"),sp=document.createElement("span");sp.textContent=text;li.append(sp);if(del){let b=document.createElement("button");b.className="del";b.textContent="مسح";b.onclick=del;li.append(b)}ul.append(li)};
  sorted.forEach(it=>{add($("sc-list"),appointmentText(it),()=>changeAdminData(d=>d.schedule=d.schedule.filter(x=>x.id!==it.id)));add($("pub-sc"),appointmentText(it))});
- adminData.messages.forEach(it=>{add($("ms-list"),"إلى "+it.to+": "+it.text,()=>changeAdminData(d=>d.messages=d.messages.filter(x=>x.id!==it.id)));add($("pub-ms"),"إلى "+it.to+": "+it.text+" — "+clock(it.t)+" · "+day(it.t))});
+ adminData.messages.forEach(it=>{
+ const label=it.from?("من "+it.from+" إلى "+it.to+": "+it.text):("إلى "+it.to+": "+it.text);
+ add($("ms-list"),label,()=>changeAdminData(d=>d.messages=d.messages.filter(x=>x.id!==it.id)));
+ add($("pub-ms"),label+" — "+clock(it.t)+" · "+day(it.t));
+});
  if(!sorted.length)$("pub-sc").innerHTML='<li class="empty">مفيش مواعيد لسه.</li>';if(!adminData.messages.length)$("pub-ms").innerHTML='<li class="empty">مفيش رسائل لسه.</li>';
 }
 function applyAdminData(raw){let d=cleanData(raw),j=JSON.stringify(d);if(j!==lastAdminJson){lastAdminJson=j;adminData=d;renderAdminData()}}
@@ -86,6 +98,26 @@ document.addEventListener("click",e=>{if(!$("admin-menu").hidden&&!e.target.clos
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(gatePending)closeGate(false);$("admin-menu").hidden=true}});
 $("sc-add").onclick=()=>{let name=$("sc-name").value.trim(),start=$("sc-start").value,end=$("sc-end").value,day=+$("sc-day").value;if(!isAdmin)return;if(!name||!start||!end||start===end){toast("اكتب اسم الموعد ووقت بداية ونهاية مختلفين.");return}changeAdminData(d=>d.schedule.push({id:newId(),name,day,start,end})).then(()=>{$("sc-name").value=""})};
 $("ms-send").onclick=()=>{let text=$("ms-text").value.trim();if(!isAdmin||!text)return;changeAdminData(d=>{d.messages.unshift({id:newId(),to:$("ms-to").value,text,t:Date.now()});d.messages=d.messages.slice(0,50)}).then(()=>$("ms-text").value="")};
+function sendParticipantMessage(){
+ const from=$("chat-from").value,text=$("chat-text").value.trim();
+ if(!text){toast("اكتب الرسالة الأول.");return}
+ const to=from==="hisham"?"بيشوي":"هشام";
+ ask(from,"اكتب باسورد "+PEOPLE[from].name+" لإرسال الرسالة").then(ok=>{
+  if(!ok)return;
+  loadOne(DATA_KEY).then(raw=>{
+   const d=cleanData(raw);
+   d.messages.unshift({id:newId(),from:PEOPLE[from].name,to,text,t:Date.now()});
+   d.messages=d.messages.slice(0,50);
+   return saveOne(DATA_KEY,d).then(()=>{
+    lastAdminJson=JSON.stringify(d);adminData=d;renderAdminData();$("chat-text").value="";
+    toast("تم إرسال الرسالة إلى "+to+".");
+   });
+  }).catch(()=>toast("الرسالة ما اتحفظتش. اتأكد من الاتصال وجرب تاني."));
+ });
+}
+$("chat-send").onclick=sendParticipantMessage;
+$("chat-text").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();sendParticipantMessage()}});
+
 function editTime(mode){if(!isAdmin)return;let v=parseTime($("ae-val").value);if(v===null||(mode==="set"&&v<0)){ $("ae-msg").textContent="الوقت مش مفهوم.";return}let p=panels[$("ae-who").value];p.act(s=>{let target=Math.max(0,mode==="add"?cur(s)+v:v);s.base=target;s.startedAt=Date.now();addLog(s,mode==="set"?"أدمن ضبط الوقت":(v<0?"أدمن خصم ":"أدمن أضاف ")+format(Math.abs(v)),target)}).then(()=>{$("ae-msg").textContent="تم تعديل الوقت";$("ae-val").value=""})}
 $("ae-add").onclick=()=>editTime("add");$("ae-set").onclick=()=>editTime("set");
 function setup(el){
@@ -108,10 +140,19 @@ let lastAppointmentKey="";
 function enforceAppointment(){
  const it=activeAppointment(),key=it?it.id+"|"+new Date().toDateString():"";
  if(!it){lastAppointmentKey="";return}
- if(key===lastAppointmentKey)return;
+ if(key===lastAppointmentKey||Object.keys(panels).length!==2)return;
  lastAppointmentKey=key;
- Object.keys(panels).forEach(k=>panels[k].act(s=>{if(s.running){s.base=cur(s);s.running=false;addLog(s,"إيقاف تلقائي: "+it.name,s.base)}}));
- toast("بدأ موعد "+it.name+" — تم إيقاف العدادين تلقائيًا.");
+ let stopped=false;
+ Object.keys(panels).forEach(k=>{
+  const panel=panels[k],state=panel.getState();
+  if(state&&state.running){
+   stopped=true;
+   panel.act(s=>{
+    if(s.running){s.base=cur(s);s.running=false;addLog(s,"إيقاف تلقائي: "+it.name,s.base)}
+   });
+  }
+ });
+ if(stopped)toast("بدأ موعد "+it.name+" — تم إيقاف العدادين تلقائيًا.");
 }
 function startApp(){if(started)return;started=true;document.querySelectorAll("[data-timer]").forEach(el=>panels[el.dataset.timer]=setup(el));poll();setInterval(poll,POLL_MS);setInterval(()=>{let it=activeAppointment();if(it)enforceAppointment()},1000)}
 let remembered=false;try{remembered=sessionStorage.getItem(SESSION_KEY)==="1"}catch(_){}if(remembered){$("login").hidden=true;$("app").hidden=false;startApp()}else setTimeout(()=>$("login-user").focus(),0);

@@ -678,3 +678,47 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; color: var(--site); }
         if (!ok) return;
         act_(function (s) {
           addLog(s, "تصفير", cur(s));
+          s.base = 0;
+          s.startedAt = 0;
+          s.running = false;
+        });
+      });
+    });
+
+    ui();
+    renderLog();
+    return { sync: sync, act: act_, renderLog: renderLog };
+  }
+
+  /* ---------- start (after login) ---------- */
+  function poll() {
+    loadAll()
+      .then(function (rows) {
+        setNet(true);
+        var seen = {};
+        (rows || []).forEach(function (r) {
+          seen[r.id] = true;
+          if (panels[r.id]) panels[r.id].sync(r.state);
+        });
+        Object.keys(panels).forEach(function (k) { if (!seen[k]) panels[k].sync(null); });
+      })
+      .catch(function () { setNet(false); });
+  }
+  function startApp() {
+    if (started) return;
+    started = true;
+    document.querySelectorAll("[data-timer]").forEach(function (el) {
+      panels[el.dataset.timer] = setup(el);
+    });
+    poll();
+    setInterval(poll, POLL_MS);
+  }
+
+  var remembered = false;
+  try { remembered = sessionStorage.getItem(SESSION_KEY) === "1"; } catch (err) {}
+  if (remembered) enter();
+  else setTimeout(function () { loginUser.focus(); }, 0);
+})();
+</script>
+</body>
+</html>

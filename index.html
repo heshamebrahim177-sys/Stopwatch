@@ -14,6 +14,8 @@
   --line: #d6dee2;
   --hisham: #0b7a75;
   --bishoy: #b4531a;
+  --admin: #3b5b8c;
+  --accent: var(--admin);
   --on-accent: #ffffff;
   --bad: #b3261e;
   --font-text: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
@@ -28,6 +30,7 @@
     --line: #26353d;
     --hisham: #3cc4bb;
     --bishoy: #f0924f;
+    --admin: #8fb0e0;
     --on-accent: #0b1317;
     --bad: #ff8a80;
     color-scheme: dark;
@@ -42,8 +45,38 @@ body {
   padding: 28px 16px 40px;
 }
 .wrap { max-width: 880px; margin: 0 auto; }
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
 h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
-.sub { margin: 0 0 24px; color: var(--muted); font-size: 0.95rem; }
+.sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.admin { position: relative; flex: none; }
+.admin-btn { min-height: 40px; font-size: 0.9rem; }
+.btn.admin-btn.is-admin { border-color: var(--admin); color: var(--admin); }
+.admin-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 10;
+  width: 230px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.admin-menu .btn { width: 100%; min-height: 44px; font-size: 0.9rem; }
+.admin-note { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.btn[data-armed] { color: var(--bad); border-color: var(--bad); }
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -114,7 +147,7 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
 .log li {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: 2px 10px;
   padding: 8px 0;
   border-bottom: 1px solid var(--line);
@@ -125,6 +158,19 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
 .log .dur { color: var(--muted); font-size: 0.85rem; }
 .log .ltr { direction: ltr; unicode-bidi: isolate; font-family: var(--font-digits); }
 .log .empty { color: var(--muted); border-bottom: 0; }
+.log .del {
+  margin-inline-start: auto;
+  font: inherit;
+  font-size: 0.8rem;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--bad);
+  cursor: pointer;
+}
+.log .del:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 .gate {
   position: fixed;
@@ -149,6 +195,7 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
   gap: 14px;
 }
 .gate-box.bishoy { --accent: var(--bishoy); }
+.gate-box.admin { --accent: var(--admin); }
 .gate-box p { margin: 0; font-weight: 600; }
 .gate-box .err { color: var(--bad); font-weight: 400; font-size: 0.9rem; }
 .gate-box input {
@@ -170,8 +217,21 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
 </head>
 <body>
 <main class="wrap">
-  <h1>ستوب ووتش</h1>
-  <p class="sub">كل عداد محمي بباسورد صاحبه، وكل ضغطة بتتسجل بوقتها.</p>
+  <header class="top">
+    <div>
+      <h1>ستوب ووتش</h1>
+      <p class="sub">كل عداد محمي بباسورد صاحبه، وكل ضغطة بتتسجل بوقتها.</p>
+    </div>
+    <div class="admin">
+      <button type="button" class="btn ghost admin-btn" id="admin-btn" aria-expanded="false" aria-controls="admin-menu">أدمن</button>
+      <div class="admin-menu" id="admin-menu" hidden>
+        <p class="admin-note">وضع الأدمن شغال. تقدر تمسح أي سجل.</p>
+        <button type="button" class="btn ghost" id="clear-hisham">مسح سجل هشام كله</button>
+        <button type="button" class="btn ghost" id="clear-bishoy">مسح سجل بيشوي كله</button>
+        <button type="button" class="btn ghost" id="admin-exit">خروج من الأدمن</button>
+      </div>
+    </div>
+  </header>
 
   <div class="grid">
     <section class="panel hisham" data-timer="hisham" data-state="idle" aria-label="عداد هشام">
@@ -224,12 +284,17 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
 (function () {
   var PEOPLE = {
     hisham: { name: "هشام", pass: "53005404" },
-    bishoy: { name: "بيشوي", pass: "2" }
+    bishoy: { name: "بيشوي", pass: "2" },
+    admin: { name: "الأدمن", pass: "771" }
   };
   var LABELS = { idle: "جاهز", running: "شغال", paused: "واقف" };
   var MAX_LOG = 50;
 
+  var isAdmin = false;
+  var panels = {};
+
   var pad = function (n) { return String(n).padStart(2, "0"); };
+  var newId = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); };
 
   function format(ms) {
     var total = Math.floor(ms / 10);
@@ -289,8 +354,76 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
     }
   });
   gateCancel.addEventListener("click", function () { closeGate(false); });
+
+  /* ---------- admin menu ---------- */
+  var adminBtn = document.getElementById("admin-btn");
+  var adminMenu = document.getElementById("admin-menu");
+
+  function openMenu() {
+    adminMenu.hidden = false;
+    adminBtn.setAttribute("aria-expanded", "true");
+  }
+  function closeMenu() {
+    adminMenu.hidden = true;
+    adminBtn.setAttribute("aria-expanded", "false");
+  }
+  function syncAdmin() {
+    adminBtn.classList.toggle("is-admin", isAdmin);
+    adminBtn.textContent = isAdmin ? "قائمة الأدمن" : "أدمن";
+    if (!isAdmin) closeMenu();
+    Object.keys(panels).forEach(function (k) { panels[k].renderLog(); });
+  }
+
+  adminBtn.addEventListener("click", function () {
+    if (!isAdmin) {
+      ask("admin").then(function (ok) {
+        if (!ok) return;
+        isAdmin = true;
+        syncAdmin();
+        openMenu();
+      });
+    } else if (adminMenu.hidden) {
+      openMenu();
+    } else {
+      closeMenu();
+    }
+  });
+  document.getElementById("admin-exit").addEventListener("click", function () {
+    isAdmin = false;
+    syncAdmin();
+  });
+  document.addEventListener("click", function (e) {
+    if (!adminMenu.hidden && !e.target.closest(".admin")) closeMenu();
+  });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && pending) closeGate(false);
+    if (e.key !== "Escape") return;
+    if (pending) closeGate(false);
+    else closeMenu();
+  });
+
+  function armedClear(btn, label, action) {
+    var timer = 0;
+    function disarm() {
+      clearTimeout(timer);
+      btn.removeAttribute("data-armed");
+      btn.textContent = label;
+    }
+    btn.addEventListener("click", function () {
+      if (btn.hasAttribute("data-armed")) {
+        disarm();
+        action();
+      } else {
+        btn.setAttribute("data-armed", "1");
+        btn.textContent = "اضغط تاني للتأكيد";
+        timer = setTimeout(disarm, 4000);
+      }
+    });
+  }
+  armedClear(document.getElementById("clear-hisham"), "مسح سجل هشام كله", function () {
+    if (isAdmin && panels.hisham) panels.hisham.clearLog();
+  });
+  armedClear(document.getElementById("clear-bishoy"), "مسح سجل بيشوي كله", function () {
+    if (isAdmin && panels.bishoy) panels.bishoy.clearLog();
   });
 
   /* ---------- one stopwatch ---------- */
@@ -317,6 +450,7 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
         }
       }
     } catch (e) {}
+    st.log.forEach(function (item) { if (!item.id) item.id = newId(); });
 
     function save() {
       try { localStorage.setItem(store, JSON.stringify(st)); } catch (e) {}
@@ -325,7 +459,7 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
       return st.running ? Math.max(0, st.base + (Date.now() - st.startedAt)) : st.base;
     }
     function addLog(action, elapsed) {
-      st.log.unshift({ a: action, t: Date.now(), e: elapsed });
+      st.log.unshift({ id: newId(), a: action, t: Date.now(), e: elapsed });
       if (st.log.length > MAX_LOG) st.log.length = MAX_LOG;
     }
     function draw() {
@@ -373,6 +507,19 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
           dur.appendChild(num);
           li.appendChild(dur);
         }
+        if (isAdmin) {
+          var del = document.createElement("button");
+          del.type = "button";
+          del.className = "del";
+          del.textContent = "مسح";
+          del.setAttribute("aria-label", "مسح السجل ده");
+          del.addEventListener("click", function () {
+            st.log = st.log.filter(function (x) { return x.id !== item.id; });
+            save();
+            renderLog();
+          });
+          li.appendChild(del);
+        }
         logEl.appendChild(li);
       });
     }
@@ -413,6 +560,15 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
         refresh();
       });
     });
+
+    panels[key] = {
+      renderLog: renderLog,
+      clearLog: function () {
+        st.log = [];
+        save();
+        renderLog();
+      }
+    };
 
     refresh();
     if (st.running) loop();

@@ -17,7 +17,7 @@
 <div class="admin"><button class="btn ghost admin-btn" id="admin-btn" type="button">أدمن</button><div class="admin-menu" id="admin-menu" hidden>
 <p class="hint">وضع الأدمن شغال.</p>
 <div class="admin-edit"><p class="admin-title">تعديل الوقت</p><select id="ae-who"><option value="hisham">هشام</option><option value="bishoy">بيشوي</option></select><input id="ae-val" placeholder="05:30 أو -01:00"><p class="hint">دقائق:ثواني أو ساعات:دقائق:ثواني. استخدم السالب للخصم.</p><div class="two"><button class="btn main" id="ae-add">إضافة للوقت</button><button class="btn ghost" id="ae-set">ضبط الوقت</button></div><p class="hint" id="ae-msg"></p></div>
-<div class="admin-edit"><p class="admin-title">جدول المواعيد الأسبوعي</p><input id="sc-name" placeholder="اسم الموعد، مثلاً: فطار"><select id="sc-day"><option value="0">السبت</option><option value="1">الأحد</option><option value="2">الاثنين</option><option value="3">الثلاثاء</option><option value="4">الأربعاء</option><option value="5">الخميس</option><option value="6">الجمعة</option></select><label class="hint">وقت البداية</label><input id="sc-start" type="time"><label class="hint">وقت النهاية</label><input id="sc-end" type="time"><button class="btn main" id="sc-add">إضافة الموعد</button><p class="hint">يتكرر الموعد أسبوعيًا. العدادان يتوقفان عند البداية ويُمنع استكمالهما حتى النهاية إلا بباسورد الأدمن 771.</p><ul class="mini" id="sc-list"></ul></div>
+<div class="admin-edit"><p class="admin-title">جدول المواعيد الأسبوعي</p><input id="sc-name" placeholder="اسم الموعد، مثلاً: فطار"><select id="sc-day"><option value="0">السبت</option><option value="1">الأحد</option><option value="2">الاثنين</option><option value="3">الثلاثاء</option><option value="4">الأربعاء</option><option value="5">الخميس</option><option value="6">الجمعة</option></select><label class="hint">وقت البداية</label><input id="sc-start" type="time"><label class="hint">وقت النهاية</label><input id="sc-end" type="time"><button class="btn main" id="sc-add">إضافة الموعد</button><p class="hint">يتكرر الموعد أسبوعيًا. العدادان يتوقفان عند البداية ويُمنع استكمالهما حتى النهاية إلا بإدخال باسورد الأدمن.</p><ul class="mini" id="sc-list"></ul></div>
 <div class="admin-edit"><p class="admin-title">الرسائل</p><select id="ms-to"><option>الكل</option><option>هشام</option><option>بيشوي</option></select><input id="ms-text" placeholder="اكتب الرسالة"><button class="btn main" id="ms-send">إرسال</button><ul class="mini" id="ms-list"></ul></div>
 <div class="admin-edit"><button class="btn ghost" id="clear-hisham">مسح سجل هشام كله</button><button class="btn ghost" id="clear-bishoy">مسح سجل بيشوي كله</button><button class="btn ghost" id="admin-exit">خروج من الأدمن</button></div>
 </div></div></header>
@@ -94,6 +94,18 @@ function changeAdminData(fn){if(!isAdmin)return Promise.resolve();return loadOne
 function renderAdmin(){ $("admin-btn").classList.toggle("is-admin",isAdmin);$("admin-btn").textContent=isAdmin?"قائمة الأدمن":"أدمن";if(!isAdmin)$("admin-menu").hidden=true;Object.values(panels).forEach(p=>p.renderLog())}
 $("admin-btn").onclick=async()=>{if(!isAdmin){if(await ask("admin")){isAdmin=true;renderAdmin();$("admin-menu").hidden=false}}else $("admin-menu").hidden=!$("admin-menu").hidden};
 $("admin-exit").onclick=()=>{isAdmin=false;renderAdmin()};
+function confirmClearLog(buttonId,key,label){
+ const button=$(buttonId);let armed=false;
+ button.onclick=()=>{
+  if(!isAdmin)return;
+  if(!armed){armed=true;button.textContent="تأكيد مسح سجل "+label+"؟";button.dataset.confirm="1";return}
+  armed=false;button.textContent="مسح سجل "+label+" كله";delete button.dataset.confirm;
+  const panel=panels[key];if(panel)panel.act(s=>{s.log=[]});
+ };
+}
+confirmClearLog("clear-hisham","hisham","هشام");
+confirmClearLog("clear-bishoy","bishoy","بيشوي");
+
 document.addEventListener("click",e=>{if(!$("admin-menu").hidden&&!e.target.closest(".admin"))$("admin-menu").hidden=true});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(gatePending)closeGate(false);$("admin-menu").hidden=true}});
 $("sc-add").onclick=()=>{let name=$("sc-name").value.trim(),start=$("sc-start").value,end=$("sc-end").value,day=+$("sc-day").value;if(!isAdmin)return;if(!name||!start||!end||start===end){toast("اكتب اسم الموعد ووقت بداية ونهاية مختلفين.");return}changeAdminData(d=>d.schedule.push({id:newId(),name,day,start,end})).then(()=>{$("sc-name").value=""})};
@@ -125,11 +137,19 @@ function setup(el){
  function draw(){time.textContent=format(cur(st))}
  function loop(){draw();if(st.running)raf=requestAnimationFrame(loop)}
  function ui(){let state=st.running?"running":st.base>0?"paused":"idle";el.dataset.state=state;status.textContent=loaded?(state==="running"?"شغال":state==="paused"?"واقف":"جاهز"):"بيتحمل...";toggle.textContent=st.running?"إيقاف مؤقت":st.base>0?"كمل":"ابدأ";toggle.disabled=!loaded;reset.disabled=!loaded||state==="idle"}
- function renderLog(){log.textContent="";if(!st.log.length){let li=document.createElement("li");li.className="empty";li.textContent="لسه محدش داس هنا.";log.append(li);return}st.log.forEach(item=>{let li=document.createElement("li"),a=document.createElement("b"),c=document.createElement("span");a.textContent=item.a;c.className="clock";c.textContent=clock(item.t)+" · "+day(item.t);li.append(a,c);if(typeof item.e==="number"){let d=document.createElement("span");d.className="muted";d.textContent="المدة "+format(item.e);li.append(d)}if(isAdmin){let b=document.createElement("button");b.className="del";b.textContent="مسح";b.onclick=()=>act(s=>s.log=s.log.filter(x=>x.id!==item.id));li.append(b)}log.append(li)})}
+ function renderLog(){log.textContent="";if(!st.log.length){let li=document.createElement("li");li.className="empty";li.textContent="لسه محدش داس هنا.";log.append(li);return}st.log.forEach(item=>{let li=document.createElement("li"),a=document.createElement("b"),c=document.createElement("span");a.textContent=item.a;c.className="clock";c.textContent=clock(item.t)+" · "+day(item.t);li.append(a,c);if(typeof item.e==="number"){let d=document.createElement("span");d.className="muted";d.textContent="المدة "+format(item.e);li.append(d)}if(isAdmin){
+ let b=document.createElement("button");b.className="del";b.textContent="حذف";
+ let confirmBtn=document.createElement("button");confirmBtn.className="del";confirmBtn.textContent="تأكيد الحذف";confirmBtn.hidden=true;
+ let cancelBtn=document.createElement("button");cancelBtn.className="del";cancelBtn.textContent="إلغاء";cancelBtn.hidden=true;
+ b.onclick=()=>{b.hidden=true;confirmBtn.hidden=false;cancelBtn.hidden=false};
+ cancelBtn.onclick=()=>{b.hidden=false;confirmBtn.hidden=true;cancelBtn.hidden=true};
+ confirmBtn.onclick=()=>{confirmBtn.disabled=true;confirmBtn.textContent="جارٍ الحذف...";act(s=>s.log=s.log.filter(x=>x.id!==item.id))};
+ li.append(b,confirmBtn,cancelBtn)
+}log.append(li)})}
  function refresh(){lastJson=JSON.stringify(st);draw();ui();renderLog();cancelAnimationFrame(raf);if(st.running)raf=requestAnimationFrame(loop)}
  function act(mutator){busy++;return loadOne(key).then(raw=>{let s=normalize(raw);mutator(s);return saveOne(key,s).then(()=>{st=s;loaded=true;setNet(true);refresh()})}).catch(err=>{setNet(false);toast("الضغطة ما اتسجلتش. جرب تاني. ("+(err.message||err)+")")}).then(()=>{busy--})}
  function sync(raw){if(busy)return;let s=normalize(raw);if(!loaded||JSON.stringify(s)!==lastJson){st=s;loaded=true;refresh()}}
- async function toggleAction(){let appointment=activeAppointment();if(appointment&&!st.running){if(!await ask("admin","موعد "+appointment.name+" شغال. اكتب باسورد الأدمن 771 للتشغيل"))return}else if(!await ask(key))return;
+ async function toggleAction(){let appointment=activeAppointment();if(appointment&&!st.running){if(!await ask("admin","موعد "+appointment.name+" شغال. اكتب باسورد الأدمن للتشغيل"))return}else if(!await ask(key))return;
  act(s=>{if(s.running){s.base=cur(s);s.running=false;addLog(s,"إيقاف مؤقت",s.base)}else{s.startedAt=Date.now();s.running=true;addLog(s,appointment&&!st.running?"تشغيل بإذن الأدمن أثناء "+appointment.name:s.base>0?"كمل":"ابدأ",s.base)}})}
  toggle.onclick=toggleAction;
  reset.onclick=async()=>{if(!await ask(key))return;act(s=>{addLog(s,"تصفير",cur(s));s.base=0;s.startedAt=0;s.running=false})};

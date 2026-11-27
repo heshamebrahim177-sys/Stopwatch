@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ستوب ووتش هشام وبيشوي</title>
+<title>ستوب ووتش </title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 :root {
@@ -32,7 +32,7 @@
     --muted: #a898c2;
     --line: #33244d;
     --hisham: #a78bfa;
-    --bishoy: #e879f9;
+    --bishoy: #fbcf3a;
     --site: #a78bfa;
     --admin: #fbcf3a;
     --on-accent: #140a24;
@@ -58,6 +58,7 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; color: var(--site); }
   --on-accent: var(--on-admin);
   position: absolute; top: calc(100% + 8px); left: 0; z-index: 10;
   width: min(300px, calc(100vw - 32px));
+  max-height: 80vh; overflow-y: auto;
   background: var(--surface);
   border: 2px solid var(--admin);
   border-radius: 12px; padding: 12px;
@@ -78,6 +79,10 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; color: var(--site); }
 .admin-msg { margin: 0; font-size: 0.85rem; color: var(--bad); }
 .admin-msg[data-ok="1"] { color: var(--ok); }
 .btn[data-armed] { color: var(--bad); border-color: var(--bad); }
+#sc-note, #ms-text { direction: rtl; text-align: right; font-family: var(--font-text); }
+.mini { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto; }
+.mini li { display: flex; gap: 8px; align-items: center; font-size: 0.85rem; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.mini .x { margin-inline-start: auto; font: inherit; font-size: 0.75rem; min-height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--admin); background: transparent; color: var(--bad); cursor: pointer; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
 .panel {
@@ -178,6 +183,33 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; color: var(--site); }
           </div>
           <p class="admin-msg" id="ae-msg" hidden></p>
         </div>
+        <div class="admin-edit">
+          <p class="admin-title">جدول الأيام</p>
+          <select id="sc-day" aria-label="اليوم">
+            <option value="0">السبت</option>
+            <option value="1">الأحد</option>
+            <option value="2">الاثنين</option>
+            <option value="3">الثلاثاء</option>
+            <option value="4">الأربعاء</option>
+            <option value="5">الخميس</option>
+            <option value="6" selected>الجمعة</option>
+          </select>
+          <input id="sc-time" type="time" aria-label="الساعة">
+          <input id="sc-note" type="text" autocomplete="off" placeholder="مثلاً: انتهاء العمل" aria-label="ملاحظة">
+          <button type="button" class="btn main" id="sc-add">إضافة للجدول</button>
+          <ul class="mini" id="sc-list"></ul>
+        </div>
+        <div class="admin-edit">
+          <p class="admin-title">الرسائل</p>
+          <select id="ms-to" aria-label="إلى">
+            <option>الكل</option>
+            <option>هشام</option>
+            <option>بيشوي</option>
+          </select>
+          <input id="ms-text" type="text" autocomplete="off" placeholder="اكتب الرسالة" aria-label="الرسالة">
+          <button type="button" class="btn main" id="ms-send">إرسال</button>
+          <ul class="mini" id="ms-list"></ul>
+        </div>
         <button type="button" class="btn ghost" id="clear-hisham">مسح سجل هشام كله</button>
         <button type="button" class="btn ghost" id="clear-bishoy">مسح سجل بيشوي كله</button>
         <button type="button" class="btn ghost" id="admin-exit">خروج من الأدمن</button>
@@ -251,11 +283,11 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; color: var(--site); }
   var TABLE = SUPABASE_URL + "/rest/v1/stopwatch";
   var POLL_MS = 2000;
   var SITE_USER = "hb";
-  var SITE_PASS = "hb";
+  var SITE_PASS = "77";
   var SESSION_KEY = "hb_logged_in";
 
   var PEOPLE = {
-    hisham: { name: "هشام", pass: "53005404" },
+    hisham: { name: "هشام", pass: "7" },
     bishoy: { name: "بيشوي", pass: "2" },
     admin: { name: "الأدمن", pass: "771" }
   };
@@ -452,6 +484,7 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; color: var(--site); }
     adminBtn.textContent = isAdmin ? "قائمة الأدمن" : "أدمن";
     if (!isAdmin) closeMenu();
     Object.keys(panels).forEach(function (k) { panels[k].renderLog(); });
+    if (isAdmin) loadAdminData();
   }
 
   adminBtn.addEventListener("click", function () {
@@ -536,6 +569,91 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; color: var(--site); }
   document.getElementById("ae-set").addEventListener("click", function () { editTime("set"); });
   aeVal.addEventListener("keydown", function (e) {
     if (e.key === "Enter") { e.preventDefault(); editTime("add"); }
+  });
+
+  /* ---------- admin: schedule + messages ---------- */
+  var DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
+  var DATA_KEY = "admin_data";
+  var adminData = { schedule: [], messages: [] };
+  var scList = document.getElementById("sc-list");
+  var msList = document.getElementById("ms-list");
+
+  function cleanData(raw) {
+    var d = { schedule: [], messages: [] };
+    if (raw && typeof raw === "object") {
+      if (Array.isArray(raw.schedule)) d.schedule = raw.schedule.map(function (x) { return Object.assign({}, x); });
+      if (Array.isArray(raw.messages)) d.messages = raw.messages.map(function (x) { return Object.assign({}, x); });
+    }
+    return d;
+  }
+  function time12(hhmm) {
+    var p = String(hhmm).split(":");
+    var h = parseInt(p[0], 10);
+    return (h % 12 || 12) + ":" + p[1] + " " + (h < 12 ? "ص" : "م");
+  }
+  function miniItem(list, text, onDelete) {
+    var li = document.createElement("li");
+    var span = document.createElement("span");
+    span.textContent = text;
+    li.appendChild(span);
+    var x = document.createElement("button");
+    x.type = "button";
+    x.className = "x";
+    x.textContent = "مسح";
+    x.addEventListener("click", onDelete);
+    li.appendChild(x);
+    list.appendChild(li);
+  }
+  function renderAdminData() {
+    scList.textContent = "";
+    msList.textContent = "";
+    adminData.schedule.slice().sort(function (a, b) {
+      return a.day - b.day || (a.time < b.time ? -1 : 1);
+    }).forEach(function (it) {
+      miniItem(scList, DAYS[it.day] + " · " + time12(it.time) + (it.note ? " — " + it.note : ""), function () {
+        changeAdminData(function (d) { d.schedule = d.schedule.filter(function (x) { return x.id !== it.id; }); });
+      });
+    });
+    adminData.messages.forEach(function (it) {
+      miniItem(msList, "إلى " + it.to + " (" + clock(it.t) + " · " + day(it.t) + "): " + it.text, function () {
+        changeAdminData(function (d) { d.messages = d.messages.filter(function (x) { return x.id !== it.id; }); });
+      });
+    });
+  }
+  function loadAdminData() {
+    loadOne(DATA_KEY).then(function (raw) {
+      adminData = cleanData(raw);
+      renderAdminData();
+    }).catch(function () {});
+  }
+  function changeAdminData(fn) {
+    return loadOne(DATA_KEY).then(function (raw) {
+      var d = cleanData(raw);
+      fn(d);
+      return saveOne(DATA_KEY, d).then(function () {
+        adminData = d;
+        renderAdminData();
+      });
+    }).catch(function () { showToast("ما اتحفظش. جرب تاني."); });
+  }
+  document.getElementById("sc-add").addEventListener("click", function () {
+    var t = document.getElementById("sc-time").value;
+    if (!isAdmin) return;
+    if (!t) { showToast("اختار الساعة الأول."); return; }
+    var dayIdx = parseInt(document.getElementById("sc-day").value, 10);
+    var note = document.getElementById("sc-note").value.trim();
+    changeAdminData(function (d) {
+      d.schedule.push({ id: newId(), day: dayIdx, time: t, note: note });
+    }).then(function () { document.getElementById("sc-note").value = ""; });
+  });
+  document.getElementById("ms-send").addEventListener("click", function () {
+    var text = document.getElementById("ms-text").value.trim();
+    var sel = document.getElementById("ms-to");
+    if (!isAdmin || !text) return;
+    changeAdminData(function (d) {
+      d.messages.unshift({ id: newId(), to: sel.options[sel.selectedIndex].text, text: text, t: Date.now() });
+      if (d.messages.length > 50) d.messages.length = 50;
+    }).then(function () { document.getElementById("ms-text").value = ""; });
   });
 
   /* ---------- one stopwatch ---------- */

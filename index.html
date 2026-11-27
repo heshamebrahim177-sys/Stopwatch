@@ -7,96 +7,88 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 :root {
-  --bg: #f1f4f5;
+  --bg: #f5f1fb;
   --surface: #ffffff;
-  --fg: #14212a;
-  --muted: #5b6b75;
-  --line: #d6dee2;
-  --hisham: #0b7a75;
-  --bishoy: #b4531a;
-  --admin: #3b5b8c;
-  --accent: var(--admin);
+  --fg: #241538;
+  --muted: #6b5b82;
+  --line: #ddd2ee;
+  --hisham: #6d28d9;
+  --bishoy: #a21caf;
+  --site: #7c3aed;
+  --admin: #f5b800;
+  --on-admin: #2a1f00;
+  --accent: var(--site);
   --on-accent: #ffffff;
   --bad: #b3261e;
+  --ok: #1b7f4b;
   --font-text: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
   --font-digits: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e171c;
-    --surface: #162229;
-    --fg: #e8eef1;
-    --muted: #94a5af;
-    --line: #26353d;
-    --hisham: #3cc4bb;
-    --bishoy: #f0924f;
-    --admin: #8fb0e0;
-    --on-accent: #0b1317;
+    --bg: #150d22;
+    --surface: #1f1432;
+    --fg: #efe8fa;
+    --muted: #a898c2;
+    --line: #33244d;
+    --hisham: #a78bfa;
+    --bishoy: #e879f9;
+    --site: #a78bfa;
+    --admin: #fbcf3a;
+    --on-accent: #140a24;
     --bad: #ff8a80;
+    --ok: #5fd09a;
     color-scheme: dark;
   }
 }
 [hidden] { display: none !important; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-text);
-  padding: 28px 16px 40px;
-}
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-text); padding: 28px 16px 40px; }
 .wrap { max-width: 880px; margin: 0 auto; }
-.top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
+.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; color: var(--site); }
 .sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.net { margin-top: 4px; font-size: 0.85rem; color: var(--bad); }
+.net[data-on="1"] { color: var(--ok); }
 
 .admin { position: relative; flex: none; }
 .admin-btn { min-height: 40px; font-size: 0.9rem; }
-.btn.admin-btn.is-admin { border-color: var(--admin); color: var(--admin); }
+.btn.admin-btn.is-admin { background: var(--admin); border-color: var(--admin); color: var(--on-admin); }
 .admin-menu {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  z-index: 10;
-  width: 230px;
+  --accent: var(--admin);
+  --on-accent: var(--on-admin);
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 10;
+  width: min(300px, calc(100vw - 32px));
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  border: 2px solid var(--admin);
+  border-radius: 12px; padding: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
 }
 .admin-menu .btn { width: 100%; min-height: 44px; font-size: 0.9rem; }
 .admin-note { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.admin-title { margin: 4px 0 0; font-size: 0.95rem; font-weight: 700; color: var(--fg); }
+.admin-edit { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.admin-edit select, .admin-edit input {
+  font: inherit; min-height: 44px; padding: 0 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+}
+.admin-edit input { direction: ltr; text-align: center; font-family: var(--font-digits); }
+.admin-edit select:focus-visible, .admin-edit input:focus-visible { outline: 3px solid var(--admin); outline-offset: 2px; }
+.admin-edit .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.admin-msg { margin: 0; font-size: 0.85rem; color: var(--bad); }
+.admin-msg[data-ok="1"] { color: var(--ok); }
 .btn[data-armed] { color: var(--bad); border-color: var(--bad); }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
-}
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
 .panel {
   --accent: var(--hisham);
-  container-type: inline-size;
-  min-width: 0;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  container-type: inline-size; min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px;
+  display: flex; flex-direction: column; gap: 20px;
 }
 .panel.bishoy { --accent: var(--bishoy); }
 .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.name { font-size: 1.25rem; font-weight: 700; margin: 0; }
+.name { font-size: 1.25rem; font-weight: 700; margin: 0; color: var(--accent); }
 .status { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.9rem; }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
 .panel[data-state="running"] .dot { background: var(--accent); animation: pulse 1.2s ease-in-out infinite; }
@@ -104,30 +96,14 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
 @keyframes pulse { 50% { opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) { .dot { animation: none !important; } }
 .time {
-  direction: ltr;
-  text-align: center;
-  font-family: var(--font-digits);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  font-size: 2.4rem;
-  font-size: min(3.4rem, 17cqi);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  padding-block: 8px;
+  direction: ltr; text-align: center; font-family: var(--font-digits); font-weight: 700;
+  font-variant-numeric: tabular-nums; font-size: 2.4rem; font-size: min(3.4rem, 17cqi);
+  line-height: 1.1; letter-spacing: -0.02em; white-space: nowrap; padding-block: 8px;
 }
 .panel.long .time { font-size: min(3.4rem, 14cqi); }
 .panel[data-state="running"] .time { color: var(--accent); }
 .actions { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
-.btn {
-  font: inherit;
-  font-weight: 600;
-  min-height: 48px;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  cursor: pointer;
-  padding: 0 16px;
-}
+.btn { font: inherit; font-weight: 600; min-height: 48px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; padding: 0 16px; }
 .btn.main { background: var(--accent); color: var(--on-accent); }
 .btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
 .btn:disabled { opacity: 0.4; cursor: default; }
@@ -136,96 +112,72 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
 
 .logbox { display: flex; flex-direction: column; gap: 8px; }
 .log-title { margin: 0; font-size: 0.85rem; color: var(--muted); }
-.log {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  max-height: 176px;
-  overflow-y: auto;
-  border-top: 1px solid var(--line);
-}
-.log li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px 10px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.9rem;
-}
+.log { list-style: none; margin: 0; padding: 0; max-height: 176px; overflow-y: auto; border-top: 1px solid var(--line); }
+.log li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
 .log .act { font-weight: 600; }
+.log .act.by-admin { border-inline-start: 3px solid var(--admin); padding-inline-start: 8px; }
 .log .clock { direction: ltr; unicode-bidi: isolate; font-family: var(--font-digits); font-size: 0.85rem; }
 .log .dur { color: var(--muted); font-size: 0.85rem; }
 .log .ltr { direction: ltr; unicode-bidi: isolate; font-family: var(--font-digits); }
 .log .empty { color: var(--muted); border-bottom: 0; }
 .log .del {
-  margin-inline-start: auto;
-  font: inherit;
-  font-size: 0.8rem;
-  min-height: 36px;
-  padding: 0 12px;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--bad);
-  cursor: pointer;
+  margin-inline-start: auto; font: inherit; font-size: 0.8rem; min-height: 36px; padding: 0 12px;
+  border-radius: 8px; border: 1px solid var(--admin); background: transparent; color: var(--bad); cursor: pointer;
 }
-.log .del:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.log .del:focus-visible { outline: 3px solid var(--admin); outline-offset: 2px; }
 
-.gate {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: rgba(8, 14, 18, 0.6);
-}
+.gate { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(14, 6, 26, 0.65); }
+#login { z-index: 40; background: var(--bg); }
 .gate-box {
   --accent: var(--hisham);
-  width: 100%;
-  max-width: 340px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  width: 100%; max-width: 340px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px;
 }
 .gate-box.bishoy { --accent: var(--bishoy); }
-.gate-box.admin { --accent: var(--admin); }
+.gate-box.site { --accent: var(--site); }
+.gate-box.admin { --accent: var(--admin); --on-accent: var(--on-admin); border: 2px solid var(--admin); }
 .gate-box p { margin: 0; font-weight: 600; }
 .gate-box .err { color: var(--bad); font-weight: 400; font-size: 0.9rem; }
 .gate-box input {
-  font: inherit;
-  font-size: 1.2rem;
-  min-height: 48px;
-  padding: 0 12px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--fg);
-  direction: ltr;
-  text-align: center;
-  letter-spacing: 0.15em;
+  font: inherit; font-size: 1.2rem; min-height: 48px; padding: 0 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--fg); direction: ltr; text-align: center; letter-spacing: 0.1em;
 }
 .gate-box input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .gate-box .row { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 50;
+  max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 10px;
+  background: var(--fg); color: var(--bg); font-size: 0.9rem; text-align: center;
+}
 </style>
 </head>
 <body>
-<main class="wrap">
+<main class="wrap" id="app" hidden>
   <header class="top">
     <div>
       <h1>ستوب ووتش</h1>
-      <p class="sub">كل عداد محمي بباسورد صاحبه، وكل ضغطة بتتسجل بوقتها.</p>
+      <p class="sub">كل عداد محمي بباسورد صاحبه، وكل ضغطة بتتسجل بوقتها وبتظهر للاتنين.</p>
+      <p class="sub net" id="net" data-on="0">بيتصل بالسيرفر...</p>
     </div>
     <div class="admin">
       <button type="button" class="btn ghost admin-btn" id="admin-btn" aria-expanded="false" aria-controls="admin-menu">أدمن</button>
       <div class="admin-menu" id="admin-menu" hidden>
-        <p class="admin-note">وضع الأدمن شغال. تقدر تمسح أي سجل.</p>
+        <p class="admin-note">وضع الأدمن شغال. تقدر تعدل الوقت وتمسح أي سجل.</p>
+        <p class="admin-title">تعديل الوقت</p>
+        <div class="admin-edit">
+          <select id="ae-who" aria-label="العداد">
+            <option value="hisham">هشام</option>
+            <option value="bishoy">بيشوي</option>
+          </select>
+          <input id="ae-val" type="text" inputmode="text" autocomplete="off" placeholder="05:30" aria-label="الوقت">
+          <p class="admin-note">اكتب دقايق:ثواني (أو ساعات:دقايق:ثواني). حط - قبله لو عايز تخصم.</p>
+          <div class="two">
+            <button type="button" class="btn main" id="ae-add">إضافة للوقت</button>
+            <button type="button" class="btn ghost" id="ae-set">ضبط الوقت</button>
+          </div>
+          <p class="admin-msg" id="ae-msg" hidden></p>
+        </div>
         <button type="button" class="btn ghost" id="clear-hisham">مسح سجل هشام كله</button>
         <button type="button" class="btn ghost" id="clear-bishoy">مسح سجل بيشوي كله</button>
         <button type="button" class="btn ghost" id="admin-exit">خروج من الأدمن</button>
@@ -237,11 +189,11 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
     <section class="panel hisham" data-timer="hisham" data-state="idle" aria-label="عداد هشام">
       <div class="head">
         <h2 class="name">هشام</h2>
-        <span class="status"><span class="dot"></span><span class="status-text">جاهز</span></span>
+        <span class="status"><span class="dot"></span><span class="status-text">بيتحمل...</span></span>
       </div>
       <div class="time" role="timer">00:00.00</div>
       <div class="actions">
-        <button type="button" class="btn main toggle">ابدأ</button>
+        <button type="button" class="btn main toggle" disabled>ابدأ</button>
         <button type="button" class="btn ghost reset" disabled>تصفير</button>
       </div>
       <div class="logbox">
@@ -253,11 +205,11 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
     <section class="panel bishoy" data-timer="bishoy" data-state="idle" aria-label="عداد بيشوي">
       <div class="head">
         <h2 class="name">بيشوي</h2>
-        <span class="status"><span class="dot"></span><span class="status-text">جاهز</span></span>
+        <span class="status"><span class="dot"></span><span class="status-text">بيتحمل...</span></span>
       </div>
       <div class="time" role="timer">00:00.00</div>
       <div class="actions">
-        <button type="button" class="btn main toggle">ابدأ</button>
+        <button type="button" class="btn main toggle" disabled>ابدأ</button>
         <button type="button" class="btn ghost reset" disabled>تصفير</button>
       </div>
       <div class="logbox">
@@ -267,6 +219,16 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
     </section>
   </div>
 </main>
+
+<div class="gate" id="login">
+  <form class="gate-box site" id="login-box" role="dialog" aria-modal="true" aria-labelledby="login-title" autocomplete="off">
+    <p id="login-title">سجل دخول للموقع</p>
+    <input id="login-user" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="اليوزر" aria-label="اليوزر">
+    <input id="login-pass" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" placeholder="الباسورد" aria-label="الباسورد">
+    <p class="err" id="login-err" hidden>اليوزر أو الباسورد غلط، جرب تاني.</p>
+    <button type="submit" class="btn main">دخول</button>
+  </form>
+</div>
 
 <div class="gate" id="gate" hidden>
   <form class="gate-box" id="gate-box" role="dialog" aria-modal="true" aria-labelledby="gate-title" autocomplete="off">
@@ -280,8 +242,18 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
   </form>
 </div>
 
+<div class="toast" id="toast" role="status" hidden></div>
+
 <script>
 (function () {
+  var SUPABASE_URL = "https://rfuuygtgdjeamglvaifs.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_RyCFJ9Lfo5bEPQKrBTd1IA_wh-Yqdk-";
+  var TABLE = SUPABASE_URL + "/rest/v1/stopwatch";
+  var POLL_MS = 2000;
+  var SITE_USER = "hb";
+  var SITE_PASS = "hb";
+  var SESSION_KEY = "hb_logged_in";
+
   var PEOPLE = {
     hisham: { name: "هشام", pass: "53005404" },
     bishoy: { name: "بيشوي", pass: "2" },
@@ -292,6 +264,7 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
 
   var isAdmin = false;
   var panels = {};
+  var started = false;
 
   var pad = function (n) { return String(n).padStart(2, "0"); };
   var newId = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); };
@@ -315,6 +288,110 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
     var d = new Date(ts);
     return pad(d.getDate()) + "/" + pad(d.getMonth() + 1);
   }
+  /* "5:30", "1:05:30", "05:30.50", "90" -> ms (or null) */
+  function parseTime(str) {
+    var t = String(str || "").trim().replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; });
+    var sign = 1;
+    if (t.charAt(0) === "-") { sign = -1; t = t.slice(1).trim(); }
+    else if (t.charAt(0) === "+") { t = t.slice(1).trim(); }
+    if (!/^\d+(:\d{1,2}){0,2}(\.\d{1,2})?$/.test(t)) return null;
+    var cs = 0;
+    var dot = t.indexOf(".");
+    if (dot > -1) { cs = parseInt((t.slice(dot + 1) + "0").slice(0, 2), 10) * 10; t = t.slice(0, dot); }
+    var parts = t.split(":").map(Number);
+    var secs = 0;
+    parts.forEach(function (p) { secs = secs * 60 + p; });
+    return sign * (secs * 1000 + cs);
+  }
+
+  /* ---------- state helpers ---------- */
+  function normalize(raw) {
+    var s = { base: 0, startedAt: 0, running: false, log: [] };
+    if (raw && typeof raw === "object") {
+      if (typeof raw.base === "number") s.base = raw.base;
+      if (typeof raw.startedAt === "number") s.startedAt = raw.startedAt;
+      s.running = !!raw.running;
+      if (Array.isArray(raw.log)) s.log = raw.log.map(function (x) { return Object.assign({}, x); });
+    }
+    s.log.forEach(function (item) { if (!item.id) item.id = newId(); });
+    return s;
+  }
+  function cur(s) {
+    return s.running ? Math.max(0, s.base + (Date.now() - s.startedAt)) : s.base;
+  }
+  function addLog(s, action, elapsed) {
+    s.log.unshift({ id: newId(), a: action, t: Date.now(), e: elapsed });
+    if (s.log.length > MAX_LOG) s.log.length = MAX_LOG;
+  }
+
+  /* ---------- server (Supabase) ---------- */
+  function api(query, options) {
+    var opts = options || {};
+    opts.headers = Object.assign({ apikey: SUPABASE_KEY }, opts.headers || {});
+    return fetch(TABLE + query, opts).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.text().then(function (txt) { return txt ? JSON.parse(txt) : null; });
+    });
+  }
+  function loadAll() {
+    return api("?select=id,state");
+  }
+  function loadOne(key) {
+    return api("?select=state&id=eq." + key).then(function (rows) {
+      return rows && rows[0] ? rows[0].state : null;
+    });
+  }
+  function saveOne(key, state) {
+    return api("?on_conflict=id", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Prefer: "resolution=merge-duplicates,return=minimal"
+      },
+      body: JSON.stringify({ id: key, state: state, updated_at: new Date().toISOString() })
+    });
+  }
+
+  /* ---------- small UI helpers ---------- */
+  var net = document.getElementById("net");
+  var toast = document.getElementById("toast");
+  var toastTimer = 0;
+
+  function setNet(on) {
+    net.dataset.on = on ? "1" : "0";
+    net.textContent = on ? "متصل، والعدادين متزامنين." : "مفيش اتصال بالسيرفر، بنحاول تاني...";
+  }
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.hidden = true; }, 3500);
+  }
+
+  /* ---------- site login ---------- */
+  var login = document.getElementById("login");
+  var loginBox = document.getElementById("login-box");
+  var loginUser = document.getElementById("login-user");
+  var loginPass = document.getElementById("login-pass");
+  var loginErr = document.getElementById("login-err");
+  var app = document.getElementById("app");
+
+  function enter() {
+    login.hidden = true;
+    app.hidden = false;
+    startApp();
+  }
+  loginBox.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (loginUser.value.trim().toLowerCase() === SITE_USER && loginPass.value.trim().toLowerCase() === SITE_PASS) {
+      try { sessionStorage.setItem(SESSION_KEY, "1"); } catch (err) {}
+      enter();
+    } else {
+      loginErr.hidden = false;
+      loginPass.value = "";
+      loginPass.focus();
+    }
+  });
 
   /* ---------- password gate ---------- */
   var gate = document.getElementById("gate");
@@ -358,6 +435,9 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
   /* ---------- admin menu ---------- */
   var adminBtn = document.getElementById("admin-btn");
   var adminMenu = document.getElementById("admin-menu");
+  var aeWho = document.getElementById("ae-who");
+  var aeVal = document.getElementById("ae-val");
+  var aeMsg = document.getElementById("ae-msg");
 
   function openMenu() {
     adminMenu.hidden = false;
@@ -420,50 +500,60 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
     });
   }
   armedClear(document.getElementById("clear-hisham"), "مسح سجل هشام كله", function () {
-    if (isAdmin && panels.hisham) panels.hisham.clearLog();
+    if (isAdmin && panels.hisham) panels.hisham.act(function (s) { s.log = []; });
   });
   armedClear(document.getElementById("clear-bishoy"), "مسح سجل بيشوي كله", function () {
-    if (isAdmin && panels.bishoy) panels.bishoy.clearLog();
+    if (isAdmin && panels.bishoy) panels.bishoy.act(function (s) { s.log = []; });
+  });
+
+  /* admin: add to / set a stopwatch's time */
+  function msg(text, ok) {
+    aeMsg.textContent = text;
+    aeMsg.dataset.ok = ok ? "1" : "0";
+    aeMsg.hidden = false;
+  }
+  function editTime(mode) {
+    if (!isAdmin) return;
+    var v = parseTime(aeVal.value);
+    if (v === null || (mode === "set" && v < 0)) {
+      msg("الوقت مش مفهوم. اكتب مثلاً 05:30 أو 1:05:30.", false);
+      return;
+    }
+    var panel = panels[aeWho.value];
+    if (!panel) return;
+    panel.act(function (s) {
+      var target = Math.max(0, mode === "add" ? cur(s) + v : v);
+      s.base = target;
+      s.startedAt = Date.now();
+      var label = mode === "set" ? "أدمن ضبط الوقت" : (v < 0 ? "أدمن خصم " + format(-v) : "أدمن أضاف " + format(v));
+      addLog(s, label, target);
+    }).then(function () {
+      msg("اتعدل وقت " + PEOPLE[aeWho.value].name + ".", true);
+      aeVal.value = "";
+    });
+  }
+  document.getElementById("ae-add").addEventListener("click", function () { editTime("add"); });
+  document.getElementById("ae-set").addEventListener("click", function () { editTime("set"); });
+  aeVal.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); editTime("add"); }
   });
 
   /* ---------- one stopwatch ---------- */
   function setup(el) {
     var key = el.dataset.timer;
-    var store = "stopwatch-" + key;
     var time = el.querySelector(".time");
     var toggle = el.querySelector(".toggle");
     var reset = el.querySelector(".reset");
     var statusText = el.querySelector(".status-text");
     var logEl = el.querySelector(".log");
     var raf = 0;
+    var loaded = false;
+    var busy = 0;
+    var st = normalize(null);
+    var lastJson = "";
 
-    var st = { base: 0, startedAt: 0, running: false, log: [] };
-    try {
-      var raw = localStorage.getItem(store);
-      if (raw) {
-        var o = JSON.parse(raw);
-        if (o && typeof o.base === "number") {
-          st.base = o.base;
-          st.startedAt = o.startedAt || 0;
-          st.running = !!o.running;
-          st.log = Array.isArray(o.log) ? o.log : [];
-        }
-      }
-    } catch (e) {}
-    st.log.forEach(function (item) { if (!item.id) item.id = newId(); });
-
-    function save() {
-      try { localStorage.setItem(store, JSON.stringify(st)); } catch (e) {}
-    }
-    function current() {
-      return st.running ? Math.max(0, st.base + (Date.now() - st.startedAt)) : st.base;
-    }
-    function addLog(action, elapsed) {
-      st.log.unshift({ id: newId(), a: action, t: Date.now(), e: elapsed });
-      if (st.log.length > MAX_LOG) st.log.length = MAX_LOG;
-    }
     function draw() {
-      var v = current();
+      var v = cur(st);
       time.textContent = format(v);
       el.classList.toggle("long", v >= 3600000);
     }
@@ -474,9 +564,10 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
     function ui() {
       var state = st.running ? "running" : (st.base > 0 ? "paused" : "idle");
       el.dataset.state = state;
-      statusText.textContent = LABELS[state];
+      statusText.textContent = loaded ? LABELS[state] : "بيتحمل...";
       toggle.textContent = st.running ? "إيقاف مؤقت" : (st.base > 0 ? "كمل" : "ابدأ");
-      reset.disabled = state === "idle";
+      toggle.disabled = !loaded;
+      reset.disabled = !loaded || state === "idle";
     }
     function renderLog() {
       logEl.textContent = "";
@@ -490,7 +581,7 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
       st.log.forEach(function (item) {
         var li = document.createElement("li");
         var act = document.createElement("span");
-        act.className = "act";
+        act.className = "act" + (String(item.a).indexOf("أدمن") === 0 ? " by-admin" : "");
         act.textContent = item.a;
         var clk = document.createElement("span");
         clk.className = "clock";
@@ -514,9 +605,9 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
           del.textContent = "مسح";
           del.setAttribute("aria-label", "مسح السجل ده");
           del.addEventListener("click", function () {
-            st.log = st.log.filter(function (x) { return x.id !== item.id; });
-            save();
-            renderLog();
+            act_(function (s) {
+              s.log = s.log.filter(function (x) { return x.id !== item.id; });
+            });
           });
           li.appendChild(del);
         }
@@ -524,58 +615,66 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
       });
     }
     function refresh() {
-      save();
+      lastJson = JSON.stringify(st);
       draw();
       ui();
       renderLog();
+      cancelAnimationFrame(raf);
+      if (st.running) raf = requestAnimationFrame(loop);
+    }
+
+    /* read the latest from the server, change it, write it back */
+    function act_(mutator) {
+      busy++;
+      return loadOne(key)
+        .then(function (raw) {
+          var s = normalize(raw);
+          mutator(s);
+          return saveOne(key, s).then(function () {
+            st = s;
+            loaded = true;
+            setNet(true);
+            refresh();
+          });
+        })
+        .catch(function (err) {
+          setNet(false);
+          var why = err && err.code === "resource_exhausted" ? "ضغط كتير، استنى ثانيتين وجرب تاني." : "الضغطة ما اتسجلتش. جرب تاني." + (err ? " (" + (err.code || err.message || err) + ")" : "");
+          showToast(why);
+        })
+        .then(function () { busy--; });
+    }
+
+    function sync(raw) {
+      if (busy > 0) return;
+      var s = normalize(raw);
+      var first = !loaded;
+      loaded = true;
+      if (first || JSON.stringify(s) !== lastJson) {
+        st = s;
+        refresh();
+      }
     }
 
     toggle.addEventListener("click", function () {
       ask(key).then(function (ok) {
         if (!ok) return;
-        if (st.running) {
-          st.base = current();
-          st.running = false;
-          cancelAnimationFrame(raf);
-          addLog("وقّف", st.base);
-        } else {
-          var resuming = st.base > 0;
-          st.startedAt = Date.now();
-          st.running = true;
-          addLog(resuming ? "كمّل" : "بدأ", null);
-          loop();
-        }
-        refresh();
+        act_(function (s) {
+          if (s.running) {
+            s.base = cur(s);
+            s.running = false;
+            addLog(s, "إيقاف مؤقت", s.base);
+          } else {
+            var resumed = s.base > 0;
+            s.startedAt = Date.now();
+            s.running = true;
+            addLog(s, resumed ? "كمل" : "ابدأ", s.base);
+          }
+        });
       });
     });
-
     reset.addEventListener("click", function () {
       ask(key).then(function (ok) {
         if (!ok) return;
-        var e = current();
-        st.running = false;
-        st.base = 0;
-        cancelAnimationFrame(raf);
-        addLog("صفّر", e);
-        refresh();
-      });
-    });
-
-    panels[key] = {
-      renderLog: renderLog,
-      clearLog: function () {
-        st.log = [];
-        save();
-        renderLog();
-      }
-    };
-
-    refresh();
-    if (st.running) loop();
-  }
-
-  document.querySelectorAll("[data-timer]").forEach(setup);
-})();
-</script>
-</body>
-</html>
+        act_(function (s) {
+          addLog(s, "تصفير", cur(s));
